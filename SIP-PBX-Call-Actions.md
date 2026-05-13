@@ -1,5 +1,3 @@
-# SIP PBX Call Actions
-
 ## Overview
 
 The `Call` resource contains operations that act on live call legs.

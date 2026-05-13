@@ -1,5 +1,3 @@
-# SIP PBX Media Actions
-
 ## Overview
 
 The `Media` resource controls playback, tones, recording, media waiting, and DTMF sending.

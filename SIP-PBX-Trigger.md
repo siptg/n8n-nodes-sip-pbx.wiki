@@ -1,5 +1,3 @@
-# SIP PBX Trigger
-
 ## Overview
 
 `SIP PBX Trigger` opens a long-lived runtime trigger stream and emits items whenever the PBX daemon publishes a matching event.

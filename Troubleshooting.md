@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## The Action Says `legId is required`
 
 Cause:

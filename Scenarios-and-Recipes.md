@@ -1,5 +1,3 @@
-# Scenarios and Recipes
-
 ## 1. Inbound IVR on a Trunk
 
 ### Goal

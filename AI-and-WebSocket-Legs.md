@@ -1,5 +1,3 @@
-# AI and WebSocket Legs
-
 ## Overview
 
 WebSocket legs are first-class PBX legs in this package.

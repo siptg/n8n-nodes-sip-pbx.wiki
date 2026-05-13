@@ -1,5 +1,3 @@
-# SIP Connection Credential
-
 ## What This Credential Is Used For
 
 `SIP Connection` is the credential type named `sipPbxExternal`.

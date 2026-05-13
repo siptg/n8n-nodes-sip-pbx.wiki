@@ -1,5 +1,3 @@
-# SIP PBX Dial Actions
-
 ## Overview
 
 The `Dial` resource creates, controls, and waits on outbound dial sessions.

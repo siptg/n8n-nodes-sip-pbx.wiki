@@ -1,5 +1,3 @@
-# Installation and Requirements
-
 ## Intended Deployment Model
 
 `n8n-nodes-sip-pbx` is designed for self-hosted n8n.

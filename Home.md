@@ -1,5 +1,3 @@
-# n8n-nodes-sip-pbx Wiki
-
 This wiki is the user-facing reference for `n8n-nodes-sip-pbx`.
 
 The package adds two community nodes to self-hosted n8n:

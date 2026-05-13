@@ -1,5 +1,3 @@
-# Core Concepts
-
 ## The Two Nodes
 
 ### `SIP PBX Trigger`

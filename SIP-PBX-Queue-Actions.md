@@ -1,5 +1,3 @@
-# SIP PBX Queue Actions
-
 ## Overview
 
 The `Queue` resource controls daemon-owned queue placement, callback behavior, and queue statistics.

@@ -1,5 +1,3 @@
-# SIP PBX Respond Actions
-
 ## Overview
 
 The `Respond` resource completes trigger-driven request-response workflows.

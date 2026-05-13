@@ -79,3 +79,4 @@ From a workflow point of view, most node chaining is built around these rules:
 - Project homepage: <https://github.com/siptg/n8n-nodes-sip-pbx>
 - npm package: <https://www.npmjs.com/package/n8n-nodes-sip-pbx>
 - Issue tracker: <https://github.com/siptg/n8n-nodes-sip-pbx/issues>
+

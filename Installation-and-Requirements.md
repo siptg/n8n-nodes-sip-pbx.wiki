@@ -96,7 +96,7 @@ The published package contents are intentionally minimal:
 - `dist/`
 - `bin/`
 - `prebuilds/`
-- `README.md`
+- `README`
 - `LICENSE`
 - the runtime install helper
 

@@ -36,18 +36,18 @@ Where behavior matters, this documentation follows the code and the repository t
 
 ## Recommended Reading Order
 
-1. [Installation and Requirements](Installation-and-Requirements.md)
-2. [Core Concepts](Core-Concepts.md)
-3. [SIP Connection Credential](SIP-Connection-Credential.md)
-4. [SIP PBX Trigger](SIP-PBX-Trigger.md)
-5. [SIP PBX Call Actions](SIP-PBX-Call-Actions.md)
-6. [SIP PBX Dial Actions](SIP-PBX-Dial-Actions.md)
-7. [SIP PBX Media Actions](SIP-PBX-Media-Actions.md)
-8. [SIP PBX Queue Actions](SIP-PBX-Queue-Actions.md)
-9. [SIP PBX Respond Actions](SIP-PBX-Respond-Actions.md)
-10. [AI and WebSocket Legs](AI-and-WebSocket-Legs.md)
-11. [Scenarios and Recipes](Scenarios-and-Recipes.md)
-12. [Troubleshooting](Troubleshooting.md)
+1. [Installation and Requirements](Installation-and-Requirements)
+2. [Core Concepts](Core-Concepts)
+3. [SIP Connection Credential](SIP-Connection-Credential)
+4. [SIP PBX Trigger](SIP-PBX-Trigger)
+5. [SIP PBX Call Actions](SIP-PBX-Call-Actions)
+6. [SIP PBX Dial Actions](SIP-PBX-Dial-Actions)
+7. [SIP PBX Media Actions](SIP-PBX-Media-Actions)
+8. [SIP PBX Queue Actions](SIP-PBX-Queue-Actions)
+9. [SIP PBX Respond Actions](SIP-PBX-Respond-Actions)
+10. [AI and WebSocket Legs](AI-and-WebSocket-Legs)
+11. [Scenarios and Recipes](Scenarios-and-Recipes)
+12. [Troubleshooting](Troubleshooting)
 
 ## Quick Summary
 

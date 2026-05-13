@@ -151,7 +151,7 @@ Meaning:
 - `Immediate` opens the provider session as soon as the WebSocket leg is ready
 - `Deferred` keeps the leg unstarted until `Attach Voice Agent` initializes memory and tools
 
-Profile-specific fields are documented in [AI and WebSocket Legs](AI-and-WebSocket-Legs.md).
+Profile-specific fields are documented in [AI and WebSocket Legs](AI-and-WebSocket-Legs).
 
 ### Output
 

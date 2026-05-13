@@ -1,25 +1,25 @@
 ### Overview
 
-- [Home](Home.md)
-- [Installation and Requirements](Installation-and-Requirements.md)
-- [Core Concepts](Core-Concepts.md)
-- [SIP Connection Credential](SIP-Connection-Credential.md)
+- [Home](Home)
+- [Installation and Requirements](Installation-and-Requirements)
+- [Core Concepts](Core-Concepts)
+- [SIP Connection Credential](SIP-Connection-Credential)
 
 ### Trigger
 
-- [SIP PBX Trigger](SIP-PBX-Trigger.md)
+- [SIP PBX Trigger](SIP-PBX-Trigger)
 
 ### Actions
 
-- [SIP PBX Call Actions](SIP-PBX-Call-Actions.md)
-- [SIP PBX Dial Actions](SIP-PBX-Dial-Actions.md)
-- [SIP PBX Media Actions](SIP-PBX-Media-Actions.md)
-- [SIP PBX Queue Actions](SIP-PBX-Queue-Actions.md)
-- [SIP PBX Respond Actions](SIP-PBX-Respond-Actions.md)
+- [SIP PBX Call Actions](SIP-PBX-Call-Actions)
+- [SIP PBX Dial Actions](SIP-PBX-Dial-Actions)
+- [SIP PBX Media Actions](SIP-PBX-Media-Actions)
+- [SIP PBX Queue Actions](SIP-PBX-Queue-Actions)
+- [SIP PBX Respond Actions](SIP-PBX-Respond-Actions)
 
 ### Advanced
 
-- [AI and WebSocket Legs](AI-and-WebSocket-Legs.md)
-- [Scenarios and Recipes](Scenarios-and-Recipes.md)
-- [Troubleshooting](Troubleshooting.md)
+- [AI and WebSocket Legs](AI-and-WebSocket-Legs)
+- [Scenarios and Recipes](Scenarios-and-Recipes)
+- [Troubleshooting](Troubleshooting)
 

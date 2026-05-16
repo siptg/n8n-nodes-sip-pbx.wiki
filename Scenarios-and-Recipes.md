@@ -131,9 +131,9 @@ Decide per call whether automatic call recording should start and where the file
 
 1. `Trunk Event` or `Extension Event`
 2. enable `Global Call Recording`
-3. use the `Record` trigger branch
+3. use the `Recording` trigger branch
 4. route through business logic
-5. `SIP PBX` -> `Respond` -> `Respond To Record`
+5. `SIP PBX` -> `Global recording` -> `Respond to recording`
 
 ### Useful decisions
 
@@ -230,4 +230,3 @@ Start recording immediately but stop it later based on a different event.
 ### Why background mode matters
 
 The workflow does not block while the daemon keeps the recording alive.
-

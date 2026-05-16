@@ -2,292 +2,151 @@
 
 The `Dial` resource creates, controls, and waits on outbound dial sessions.
 
-Available operations:
+## Operations
 
-- `Make Call`
-- `Break`
-- `Wait For Event`
+| Operation | Purpose | Output branches |
+| --- | --- | --- |
+| `Make Call` | Create a new outbound dial. | `Result`, plus `Unavailable` for `Mode = Extension` |
+| `Break` | Stop an active dial. | `Result` |
+| `Wait Event` | Wait for ringing, progress, answer, reject, fail, or timeout. | Dynamic selection plus fixed terminal branches |
 
 ## Common Concepts
 
-### `dialId`
-
-Every outbound dial session is tracked by `dialId`.
-
-You use it to:
-
-- wait for progress or answer
-- break a live dial
-- correlate queue dispatch with the resulting dial
-
-### `stillDialingLegCount`
-
-`Wait For Event` returns this value to show how many dial attempts are still in progress after the emitted event.
+| Field | Meaning |
+| --- | --- |
+| `dialId` | Identifier of the dial session. |
+| `legId` | Master leg returned when the created dial has one immediately available. |
+| `stillDialingLegCount` | Remaining in-progress attempts after a `Wait Event` result. |
 
 ## Operation: `Make Call`
 
-### Purpose
+### Main Parameters
 
-Creates a new outbound dial session.
+| Parameter | Required | Shown when | Description |
+| --- | --- | --- | --- |
+| `Mode` | Yes | Always | `Trunk`, `Extension`, `Direct`, or `WebSocket`. |
+| `Trunk Ref` | Yes | `Mode = Trunk` | Public trunk ref used for outbound routing. |
+| `Destinations` | Yes | `Mode = Trunk` or `Direct` | Comma-separated phone numbers or SIP users. Do not include server or auth data here. |
+| `SIP Connection` | Yes | `Mode = Direct` | SIP credential used for direct outbound signaling. |
+| `Extensions` | Yes | `Mode = Extension` | Comma-separated extension numbers. Calls every matching endpoint across all visible extensions refs in the current workflow scope. |
+| `Transport Profile` | Yes | `Mode = WebSocket` | `OpenAI Realtime`, `Gemini Live`, or `Generic`. |
 
-### Call modes
+### Common SIP Dial Options
 
-`Make Call` supports four modes:
+These options are available for `Mode = Trunk`, `Direct`, and `Extension`.
 
-- `Trunk`
-- `Extension`
-- `Direct`
-- `WebSocket`
+| Option | Description |
+| --- | --- |
+| `Call Strategy` | `All In Parallel` or `Sequential`. |
+| `Sequential Attempt Timeout (Seconds)` | Timeout per sequential attempt. |
+| `Sequential Gap (Seconds)` | Delay between sequential attempts. |
+| `Caller Number` | Outbound caller number override. |
+| `Caller Name` | Outbound caller display name override. |
+| `Custom SIP Headers` | Extra SIP headers applied to outbound SIP attempts. |
 
-### Common SIP dial options
+### Extension-Specific Option
 
-For `Trunk`, `Extension`, and `Direct`, the `Options` collection can include:
+| Option | Description |
+| --- | --- |
+| `Only Free Endpoints` | If enabled, only endpoints that are registered and not currently in a live call are targeted. |
 
-- `Call Strategy`
-- `Sequential Attempt Timeout (Seconds)`
-- `Sequential Gap (Seconds)`
-- `Caller Number`
-- `Caller Name`
-- `Custom SIP Headers`
+### WebSocket Parameters
 
-`Call Strategy` values:
+#### Shared WebSocket Dial Parameters
 
-- `All In Parallel`
-- `Sequential`
+| Parameter | Required | Shown when | Description |
+| --- | --- | --- | --- |
+| `WebSocket Start Mode` | No | `Transport Profile = OpenAI Realtime` or `Gemini Live` | `Immediate` starts the provider session as soon as the leg is ready. `Deferred` waits for `Attach Voice Agent`. |
 
-### Mode: `Trunk`
+#### OpenAI Realtime
 
-Use this when you already have a trunk trigger active and want to place calls through that trunk.
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `OpenAI API` | Yes | OpenAI credential for realtime session setup. |
+| `OpenAI Realtime Model` | No | Realtime-capable model used for the session. |
+| `OpenAI Realtime Voice` | No | Voice identifier used by the session. |
+| `OpenAI Input Transcription Model` | No | Input transcription model for speech-to-text. |
+| `OpenAI Instructions` | No | Session instructions prompt. |
+| `OpenAI Prompt ID` | No | Prompt registry ID. |
+| `OpenAI Prompt Version` | No | Prompt version string. |
+| `OpenAI Prompt Variables JSON` | No | JSON object with prompt variables. |
 
-Required fields:
+#### Gemini Live
 
-- `Trunk Ref`
-- `Destinations`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Gemini API` | Yes | Gemini credential for live session setup. |
+| `Gemini Live Model` | No | Live-capable Gemini model. |
+| `Gemini Live Voice` | No | Voice identifier used by the session. |
+| `Gemini Live API Version` | No | API version string. |
+| `Gemini Live Instructions` | No | Session instructions prompt. |
 
-`Destinations` is a comma-separated list of numbers or SIP users.
+#### Generic WebSocket
 
-Important:
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `WebSocket URL` | Yes | Target WebSocket URL. |
+| `Generic WebSocket Headers JSON` | No | JSON object with outgoing headers. |
+| `Generic WebSocket Initial Messages JSON` | No | JSON array of messages sent immediately after connect. |
+| `Generic Outgoing Audio Event Type` | No | Event type used for PBX-to-WebSocket audio. |
+| `Generic Outgoing Audio Field` | No | Field name used for PBX-to-WebSocket audio payload. |
+| `Generic Outgoing Audio Sample Rate` | No | Sample rate for PBX-to-WebSocket audio. |
+| `Generic Incoming Audio Event Types` | No | Comma-separated event types treated as WebSocket-to-PBX audio. |
+| `Generic Incoming Audio Field` | No | Field name used for WebSocket-to-PBX audio payload. |
+| `Generic Incoming Audio Sample Rate` | No | Sample rate for WebSocket-to-PBX audio. |
 
-- do not include server or auth information in `Destinations`
-- the signaling path comes from the linked trunk trigger identified by `ref`
-
-### Mode: `Direct`
-
-Use this when you want to place a call directly from the action node without using a trunk trigger.
-
-Required fields:
-
-- `SIP Connection` credential
-- `Destinations`
-
-The credential provides:
-
-- SIP server
-- port
-- auth
-- local bind settings
-
-### Mode: `Extension`
-
-Use this when you want to dial registered internal endpoints by extension number.
-
-Required fields:
-
-- `Extensions`
-
-`Extensions` is a comma-separated list of extension numbers.
-
-Important behavior:
-
-- the action does not ask for an extensions `ref`
-- it searches all matching extensions refs in the current workflow scope
-- it does not search unrelated workflows
-
-Additional option:
-
-- `Only Free Endpoints`
-
-Default behavior:
-
-- enabled by default
-- only endpoints that are registered and not already in a live call are targeted
-
-If disabled:
-
-- all matching registered endpoints are targeted, including busy ones
-
-Sequential behavior details:
-
-- the requested extension number order is preserved
-- all matching endpoints for one extension number are exhausted before moving to the next number
-
-### Mode: `WebSocket`
-
-Use this when the callee is a media endpoint reached over WebSocket instead of SIP.
-
-Required fields:
-
-- `Transport Profile`
-
-Available transport profiles:
-
-- `OpenAI Realtime`
-- `Gemini Live`
-- `Generic`
-
-For provider-backed profiles, the action also exposes:
-
-- `WebSocket Start Mode`
-
-Values:
-
-- `Immediate`
-- `Deferred`
-
-Meaning:
-
-- `Immediate` opens the provider session as soon as the WebSocket leg is ready
-- `Deferred` keeps the leg unstarted until `Attach Voice Agent` initializes memory and tools
-
-Profile-specific fields are documented in [AI and WebSocket Legs](AI-and-WebSocket-Legs).
+For WebSocket behavior and AI orchestration, see [AI and WebSocket Legs](AI-and-WebSocket-Legs).
 
 ### Output
 
-Single `Result` branch with:
-
-- `dialId`
-- optional `legId`
-
-`legId` is present when the runtime returns one for the created leg.
+| Branch | Shown when | Fields |
+| --- | --- | --- |
+| `Result` | Always | `dialId`, optional `legId`, optional `sipPbx.dialId`, optional `sipPbx.legId` |
+| `Unavailable` | `Mode = Extension` only | `reason`, `message`, `extensionNumbers` |
 
 ## Operation: `Break`
 
-### Purpose
-
-Stops an active dial session.
-
 ### Parameters
 
-Optional `Options`:
-
-- `Dial ID`
-- `Reason`
-
-`dialId` resolution order:
-
-1. explicit `Options -> Dial ID`
-2. `item.json.dialId`
-3. `item.json.sipPbx.dialId`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Options -> Dial ID` | No | Explicit dial target. If omitted, resolves from `item.json.dialId`, then `item.json.sipPbx.dialId`. |
+| `Options -> Reason` | No | User-defined break reason string. |
 
 ### Output
 
-Single `Result` branch with:
+| Branch | Fields |
+| --- | --- |
+| `Result` | `dialId` |
 
-- `dialId`
-
-## Operation: `Wait For Event`
-
-### Purpose
-
-Waits until a dial session reaches a meaningful event.
+## Operation: `Wait Event`
 
 ### Parameters
 
-Main parameters:
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Overall Timeout (Seconds)` | No | Maximum total wait time before the action takes the `Timeout` branch. |
+| `Master Leg ID` | No | Optional leg retained for the duration of the wait so it does not expire by TTL. |
+| `Additional Outputs` | No | Enables extra branches: `Ringing`, `Progress`, `Rejected`. |
+| `Dial IDs` | No | Explicit wait target list. If empty, the node falls back to the current item dial ID. |
 
-- `Overall Timeout (Seconds)`
-- `Additional Outputs`
-- optional `Dial IDs`
+### Output Branches
 
-`Additional Outputs` can include:
+| Branch | When it appears |
+| --- | --- |
+| `Ringing` | Only if enabled in `Additional Outputs` |
+| `Progress` | Only if enabled in `Additional Outputs` |
+| `Rejected` | Only if enabled in `Additional Outputs` |
+| `Answered` | Always |
+| `Timeout` | Always |
+| `Failed` | Always |
 
-- `Ringing`
-- `Progress`
-- `Rejected`
+### Output Payload
 
-The node always includes these branches:
-
-- `Answered`
-- `Timeout`
-- `Failed`
-
-### `Dial IDs`
-
-You can wait on multiple dials at once.
-
-Resolution behavior:
-
-- if `Dial IDs` is filled, those values are used
-- otherwise the node falls back to the current item `dialId`
-
-### Output branches
-
-The final branch set is:
-
-- selected optional branches
-- `Answered`
-- `Timeout`
-- `Failed`
-
-### Payload by branch
-
-#### `Ringing`
-
-- `dialId`
-- optional `legId`
-- `stillDialingLegCount`
-
-#### `Progress`
-
-- `dialId`
-- optional `legId`
-- `stillDialingLegCount`
-
-#### `Rejected`
-
-- `dialId`
-- optional `legId`
-- `stillDialingLegCount`
-
-#### `Answered`
-
-- `dialId`
-- optional `legId`
-- `stillDialingLegCount`
-
-#### `Timeout`
-
-- `dialId`
-- `stillDialingLegCount`
-
-#### `Failed`
-
-- `dialId`
-- `stillDialingLegCount`
-- `reason`
-
-### Practical notes
-
-- If no dial ID can be resolved, the action fails.
-- Cancellation of the waiting request does not finalize the dial by itself.
-- An answered dial can finalize and disappear from the registry immediately after success, so build follow-up logic from the output item rather than assuming the dial object will still exist.
-
-## Which Dial Mode Should You Use?
-
-Use `Trunk` when:
-
-- a workflow already owns the carrier or upstream PBX connection by `ref`
-
-Use `Direct` when:
-
-- the action should connect straight to a SIP server using one credential
-
-Use `Extension` when:
-
-- you want to reach internal registered endpoints
-- you want workflow-scoped fan-out across extensions refs
-
-Use `WebSocket` when:
-
-- the remote side is an AI provider or custom WebSocket media service
-
+| Field | Meaning |
+| --- | --- |
+| `dialId` | Dial that produced the event. |
+| `legId` | Attempt leg associated with the event, when present. |
+| `eventType` | Dial event type such as `ringing`, `progress`, `answered`, `rejected`, `failed`, or `timeout`. |
+| `reason` | Failure or rejection reason when relevant. |
+| `stillDialingLegCount` | Number of attempts still in progress after this event. |

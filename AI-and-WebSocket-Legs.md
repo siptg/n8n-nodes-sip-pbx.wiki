@@ -2,269 +2,127 @@
 
 WebSocket legs are first-class PBX legs in this package.
 
-That is the key design principle.
-
 A WebSocket leg:
 
 - has a `legId`
-- belongs to a `dialId` when created by `Make Call`
+- belongs to a `dialId` when created by `Dial -> Make Call`
 - can be bridged
 - can play and record media
 - can participate in waits
 - can host a voice agent
 
-This is not a separate subsystem bolted onto SIP. It is part of the same leg model.
-
 ## Creating WebSocket Legs
 
-Use:
+Use `SIP PBX -> Dial -> Make Call` with `Mode = WebSocket`.
 
-- `SIP PBX` -> `Dial` -> `Make Call`
-- `Mode = WebSocket`
+### Transport Profiles
 
-Then choose one transport profile:
+| Transport Profile | Required fields | Purpose |
+| --- | --- | --- |
+| `OpenAI Realtime` | `OpenAI API` | OpenAI realtime voice sessions. |
+| `Gemini Live` | `Gemini API` | Gemini live voice sessions. |
+| `Generic` | `WebSocket URL` | User-defined JSON event protocol. |
 
-- `OpenAI Realtime`
-- `Gemini Live`
-- `Generic`
+### OpenAI Realtime Parameters
 
-## Transport Profile: `OpenAI Realtime`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `OpenAI API` | Yes | OpenAI credential used for realtime session setup. |
+| `OpenAI Realtime Model` | No | Realtime-capable model used for the session. |
+| `OpenAI Realtime Voice` | No | Voice identifier used by the session. |
+| `OpenAI Input Transcription Model` | No | Input transcription model. |
+| `OpenAI Instructions` | No | Session instructions prompt. |
+| `OpenAI Prompt ID` | No | Prompt registry ID. |
+| `OpenAI Prompt Version` | No | Prompt version string. |
+| `OpenAI Prompt Variables JSON` | No | JSON object with prompt variables. |
+| `WebSocket Start Mode` | No | `Immediate` or `Deferred`. |
 
-### Required credential
+### Gemini Live Parameters
 
-- `OpenAI API`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Gemini API` | Yes | Gemini credential used for live session setup. |
+| `Gemini Live Model` | No | Live-capable Gemini model. |
+| `Gemini Live Voice` | No | Voice identifier used by the session. |
+| `Gemini Live API Version` | No | API version string. |
+| `Gemini Live Instructions` | No | Session instructions prompt. |
+| `WebSocket Start Mode` | No | `Immediate` or `Deferred`. |
 
-### Available fields
+### Generic WebSocket Parameters
 
-- `OpenAI Realtime Model`
-- `OpenAI Realtime Voice`
-- `OpenAI Input Transcription Model`
-- `OpenAI Instructions`
-- `OpenAI Prompt ID`
-- `OpenAI Prompt Version`
-- `OpenAI Prompt Variables JSON`
-- `WebSocket Start Mode`
-
-### Notes
-
-- Model lists are loaded from the configured OpenAI credential.
-- The package prefers realtime-capable models for the main session and transcription-capable models for input transcription.
-- `OpenAI Prompt Variables JSON` must be valid JSON and must be an object.
-
-## Transport Profile: `Gemini Live`
-
-### Required credential
-
-- `Gemini API`
-
-### Available fields
-
-- `Gemini Live Model`
-- `Gemini Live Voice`
-- `Gemini Live API Version`
-- `Gemini Live Instructions`
-- `WebSocket Start Mode`
-
-### Notes
-
-- Model lists are loaded from the configured Gemini credential.
-- Only Live-capable Gemini models are offered by the node.
-
-## Transport Profile: `Generic`
-
-### Required field
-
-- `WebSocket URL`
-
-### Available fields
-
-- `Generic WebSocket Headers JSON`
-- `Generic WebSocket Initial Messages JSON`
-- `Generic Outgoing Audio Event Type`
-- `Generic Outgoing Audio Field`
-- `Generic Outgoing Audio Sample Rate`
-- `Generic Incoming Audio Event Types`
-- `Generic Incoming Audio Field`
-- `Generic Incoming Audio Sample Rate`
-
-### Data contract
-
-For generic transport, you define your own event envelope contract.
-
-The node needs to know:
-
-- which outgoing event type should carry audio from PBX to WebSocket
-- which field inside that event carries the audio payload
-- which incoming event types should be interpreted as audio from WebSocket to PBX
-- which field inside those incoming events carries the audio payload
-
-### JSON field requirements
-
-- `Generic WebSocket Headers JSON` must be a JSON object
-- `Generic WebSocket Initial Messages JSON` must be a JSON array
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `WebSocket URL` | Yes | Target WebSocket URL. |
+| `Generic WebSocket Headers JSON` | No | JSON object with outgoing headers. |
+| `Generic WebSocket Initial Messages JSON` | No | JSON array of messages sent immediately after connect. |
+| `Generic Outgoing Audio Event Type` | No | Event type used for PBX-to-WebSocket audio. |
+| `Generic Outgoing Audio Field` | No | Field name used for PBX-to-WebSocket audio payload. |
+| `Generic Outgoing Audio Sample Rate` | No | Sample rate for PBX-to-WebSocket audio. |
+| `Generic Incoming Audio Event Types` | No | Comma-separated event types treated as WebSocket-to-PBX audio. |
+| `Generic Incoming Audio Field` | No | Field name used for WebSocket-to-PBX audio payload. |
+| `Generic Incoming Audio Sample Rate` | No | Sample rate for WebSocket-to-PBX audio. |
 
 ## `WebSocket Start Mode`
 
-Shown for:
+| Value | Meaning |
+| --- | --- |
+| `Immediate` | Open the provider session as soon as the leg is ready. |
+| `Deferred` | Keep the session unstarted until `Attach Voice Agent` finishes memory and tool setup. |
 
-- `OpenAI Realtime`
-- `Gemini Live`
+## AI Resource Actions
 
-Values:
+### Operation: `Attach Voice Agent`
 
-- `Immediate`
-- `Deferred`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Options -> AI Leg ID` | No | Explicit AI leg override. If omitted, resolves from `aiLegId`, then `legId`, then `sipPbx.aiLegId`, then `sipPbx.legId`. |
 
-### When to use `Immediate`
+#### Special Inputs
 
-Use it when:
+| Input | Meaning |
+| --- | --- |
+| `main` | Required normal workflow input. |
+| `ai_memory` | Optional single memory input. |
+| `ai_tool` | Optional tool definition inputs, multiple allowed. |
 
-- the provider session should start as soon as the leg is ready
-- you do not need to attach memory or tools first
+#### Output
 
-### When to use `Deferred`
+| Branch | Typical fields |
+| --- | --- |
+| `Result` | `legId`, `eventType`, optional `reason` |
 
-Use it when:
+### Operation: `Invoke AI Tool`
 
-- you plan to run `Attach Voice Agent`
-- memory and tool bindings should be loaded before the provider session begins
+This is a tool-definition node, not a normal executable action.
 
-## `Attach Voice Agent`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `AI Tool Ref` | Yes | Stable public tool ref used by the trigger and voice-agent binding. |
+| `Function Description` | Yes | Natural-language description shown to the model. |
+| `Flow Parameters` | No | Static or expression-driven values passed to the trigger as `flowParams`. |
+| `Function Parameters` | No | Schema entries passed to the model and later emitted as `toolParams`. |
 
-### Purpose
+#### Function Parameter Fields
 
-Attaches voice-agent orchestration to a live WebSocket leg.
+| Field | Required | Description |
+| --- | --- | --- |
+| `Name` | Yes | Parameter name. |
+| `Type` | Yes | `String`, `Number`, `Integer`, or `Boolean`. |
+| `Description` | Yes | Natural-language parameter description. |
+| `Required` | No | Marks the parameter as required in the schema. |
 
-Use:
+#### Output
 
-- `SIP PBX` -> `AI` -> `Attach Voice Agent`
+| Output | Meaning |
+| --- | --- |
+| `Tool` | Special `ai_tool` output consumed by `Attach Voice Agent`. This node does not emit a normal executable `main` result. |
 
-### Inputs
+## AI Tool Call Round Trip
 
-This action has a special input contract:
-
-- `main`
-- optional `ai_memory` input, maximum one connection
-- optional `ai_tool` inputs, multiple allowed
-
-### AI leg resolution
-
-The action resolves the AI leg ID in this order:
-
-1. explicit `Options -> AI Leg ID`
-2. `item.json.aiLegId`
-3. `item.json.legId`
-4. `item.json.sipPbx.aiLegId`
-5. `item.json.sipPbx.legId`
-
-### Memory behavior
-
-If an `ai_memory` input is connected, the node expects a LangChain-style memory object that can support native structured persistence.
-
-Practical requirements from the current implementation:
-
-- `@langchain/core/messages` must be available
-- the memory object must expose `chatHistory.addMessages`
-
-If memory is connected:
-
-- the node loads memory text when attaching the session
-- the node asks the runtime for input transcription
-- later conversation turns can be saved back into memory
-
-### Tool behavior
-
-Every connected `ai_tool` input is inspected for:
-
-- `name`
-- `description`
-- a parameters schema
-
-When the voice agent calls a tool:
-
-- the runtime emits a tool-call stream event
-- the node executes the matching tool binding
-- the result is sent back to the voice-agent session
-
-### Output
-
-Single `Result` branch with:
-
-- `legId`
-- `eventType`
-- optional `reason`
-
-The returned event typically represents the terminal outcome of the attached voice-agent session for that leg.
-
-## `Invoke AI Tool`
-
-### What it is
-
-`Invoke AI Tool` is not a normal executable action.
-
-It exists to expose a node as an AI tool definition that can be connected to `Attach Voice Agent`.
-
-### Main fields
-
-- `AI Tool Ref`
-- `Function Description`
-- `Flow Parameters`
-- `Function Parameters`
-
-### `Flow Parameters`
-
-These are values taken from workflow context and passed into the AI tool trigger as:
-
-- `flowParams`
-
-The model does not fill these in.
-
-### `Function Parameters`
-
-These define the arguments the model is allowed to supply.
-
-Supported parameter types:
-
-- `String`
-- `Number`
-- `Integer`
-- `Boolean`
-
-The model-supplied arguments are delivered to the AI tool trigger as:
-
-- `toolParams`
-
-## AI Tool Trigger Round Trip
-
-The full flow is:
-
-1. `Make Call` in `WebSocket` mode creates the AI leg
-2. optionally `Bridge` connects it to a caller leg
-3. `Attach Voice Agent` binds memory and tools
-4. the voice agent requests a tool
-5. `AI Tool Call` trigger emits:
-   - `aiToolRequestId`
-   - `aiLegId`
-   - `peerLegId`
-   - `flowParams`
-   - `toolParams`
-6. workflow performs business logic
-7. `Respond To AI Tool` sends `Response Text` back to the model
-
-## Recommended AI Patterns
-
-Use `Deferred` start mode when:
-
-- you need memory
-- you need tools
-- you want the provider session initialized only after workflow-side setup is complete
-
-Use separate tool refs when:
-
-- tools represent distinct business capabilities
-- you want cleaner routing and easier debugging
-
-Preserve the original item metadata when:
-
-- you will later need `aiLegId`, `peerLegId`, or `aiToolRequestId`
-
+| Step | Meaning |
+| --- | --- |
+| `Dial -> Make Call (Mode = WebSocket)` | Creates the AI leg. |
+| `Call -> Bridge` | Optionally connects it to a caller leg. |
+| `AI -> Attach Voice Agent` | Binds memory and tools. |
+| `AI Tool Call Trigger -> Request` | Emits `aiToolRequestId`, `aiLegId`, `peerLegId`, `flowParams`, `toolParams`. |
+| `Respond -> Respond To AI Tool` | Returns `Response Text` back to the model. |

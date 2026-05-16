@@ -94,7 +94,7 @@ Recommended pattern:
 - save the returned `mediaId`
 - stop it explicitly when the queue dispatch or bridge event happens
 
-## `Record Audio` or `Respond To Record` Produces No File
+## `Record Audio` or `Respond to recording` Produces No File
 
 Check:
 
@@ -175,4 +175,3 @@ Open a GitHub issue when you can clearly provide:
 - whether you use trunk, extensions, queue, or WebSocket mode
 - the exact node operation that failed
 - whether the failure is configuration-time, activation-time, or during a live call
-

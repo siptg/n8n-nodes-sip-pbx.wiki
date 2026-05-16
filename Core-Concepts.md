@@ -21,6 +21,7 @@ Available action groups:
 - `Dial`
 - `Media`
 - `Queue`
+- `Global recording`
 - `AI`
 - `Respond`
 
@@ -70,7 +71,11 @@ These IDs exist for request-response flows:
 - `recordRequestId`
 - `aiToolRequestId`
 
-They are produced by trigger branches and later consumed by `Respond` actions.
+They are produced by trigger branches and later consumed by response actions such as:
+
+- `Respond to recording`
+- `Respond To Auth`
+- `Respond To AI Tool`
 
 ### `ref`
 
@@ -130,7 +135,7 @@ Media control actions resolve `mediaId` in this order:
 
 ### Request ID resolution
 
-`Respond` actions first try the hidden response handle attached by the trigger branch. If that handle is not present, they fall back to:
+Response actions first try the hidden response handle attached by the trigger branch. If that handle is not present, they fall back to:
 
 1. Explicit `Request ID` in `Options`
 2. `item.json.<requestId>`
@@ -147,8 +152,8 @@ Not every operation returns a single `Result` output.
 
 Examples:
 
-- `call.waitCallEvent` creates dynamic DTMF branches plus static branches such as `Timeout` and `Ended`
-- `dial.waitDialEvent` always includes `Answered`, `Timeout`, and `Failed`, with optional `Ringing`, `Progress`, and `Rejected`
+- `call.wait` creates dynamic DTMF branches plus static branches such as `Timeout` and `Ended`
+- `dial.wait` always includes `Answered`, `Timeout`, and `Failed`, with optional `Ringing`, `Progress`, and `Rejected`
 - blocking media actions use `Interrupted` and `Completed`
 - queue triggers emit `Placed`, `Dispatch`, and `Offline`
 
@@ -218,4 +223,3 @@ Advanced note:
 Best practice:
 
 - keep public refs unique unless you intentionally understand the scope rules
-

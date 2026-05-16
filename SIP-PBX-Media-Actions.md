@@ -2,16 +2,18 @@
 
 The `Media` resource controls playback, tones, recording, media waiting, and DTMF sending.
 
-Available operations:
+## Operations
 
-- `Play Audio`
-- `Play Tone`
-- `Record Audio`
-- `Stop Media`
-- `Wait Media`
-- `Send DTMF`
+| Operation | Purpose | Output branches |
+| --- | --- | --- |
+| `Play Audio` | Play audio from binary, file, or HTTP. | `Interrupted` + `Completed` in blocking mode, `Result` in background mode |
+| `Play Tone` | Generate daemon-owned tones. | `Interrupted` in infinite blocking tone, otherwise blocking/background branches |
+| `Record Audio` | Record audio to binary, file, or HTTP. | `Interrupted` + `Completed` in blocking mode, `Result` in background mode |
+| `Stop Media` | Stop media by `mediaId` or by leg. | `Result` |
+| `Wait Media` | Wait for a media operation to finish or interrupt. | `Interrupted`, `Timeout`, `Completed` |
+| `Send DTMF` | Send DTMF over a live leg. | `Result` |
 
-## Common Input Rule
+## Common Leg Resolution
 
 Most media actions resolve `legId` in this order:
 
@@ -19,429 +21,178 @@ Most media actions resolve `legId` in this order:
 2. `item.json.legId`
 3. `item.json.sipPbx.legId`
 
-`Stop Media` and `Wait Media` can resolve `mediaId` from the current item when needed.
+`Stop Media` and `Wait Media` can also resolve `mediaId` from the current item.
 
 ## Common Media Options
 
-Depending on the operation, the `Options` collection can include some or all of:
-
-- `Leg ID`
-- `Media ID`
-- `Stop Other Media`
-- `Ducking Factor`
-- `Execution Mode`
-- `HTTP Method`
-- `HTTP Headers`
-- `Voice Threshold`
-- `Voice Duration (ms)`
-- `Silence Threshold`
-- `Silence Duration (ms)`
-- format-specific encoding settings
-
-## Blocking vs Background
-
-### Blocking
-
-The action waits for a terminal event and uses branch routing.
-
-Use it for:
-
-- prompts followed by immediate logic
-- short deterministic recordings
-- tone playback that should block the workflow
-
-### Background
-
-The action returns immediately, usually with `mediaId`, and the daemon keeps the media running.
-
-Use it for:
-
-- hold music
-- queue loops
-- long-running recording
-- asynchronous orchestration with `Stop Media` or `Wait Media`
-
-## `Stop Other Media`
-
-When enabled, the runtime stops other active media on the same leg before starting the new one.
-
-This is useful when you want to guarantee that:
-
-- a new prompt replaces old prompts
-- a recording starts without overlapping background playback
-
-## `Ducking Factor`
-
-This controls how concurrent playback is mixed.
-
-Behavior:
-
-- `1` leaves the mix unchanged
-- `0..1` attenuates lower-priority concurrent playback
-- values above `1` boost this playback while the concurrent mix is scaled to a maximum gain of `1`
+| Option | Applies to | Description |
+| --- | --- | --- |
+| `Leg ID` | Most media start actions | Explicit target leg. |
+| `Stop Other Media` | Playback and recording starts | Stop other active media on the same leg before starting this one. |
+| `Ducking Factor` | Playback actions | Attenuates lower-priority concurrent playback. |
+| `Execution Mode` | Playback and recording starts | `Blocking` waits for a terminal media event. `Background` returns immediately. |
+| `Interrupt On DTMF` | `Play Audio`, `Play Tone`, `Record Audio` | Stop or interrupt on inbound DTMF. |
+| `Interrupt On Voice` | `Play Audio`, `Play Tone` | Stop or interrupt on inbound voice activity. |
+| `Interrupt On Silence` | `Record Audio` | Stop or interrupt on silence. |
 
 ## Operation: `Play Audio`
 
-### Purpose
+### Parameters
 
-Plays audio to a leg from one of three source types:
+| Parameter | Required | Shown when | Description |
+| --- | --- | --- | --- |
+| `Source Type` | Yes | Always | `Binary`, `File`, or `HTTP`. |
+| `Binary Property` | Yes | `Source Type = Binary` | Item binary property name. |
+| `File Path` | Yes | `Source Type = File` | File path on the n8n host. |
+| `URL` | Yes | `Source Type = HTTP` | HTTP or HTTPS audio source URL. |
+| `HTTP Auth` | No | `Source Type = HTTP` | `None`, `Predefined`, or `Generic`. |
+| `Credential Type` | Yes | `HTTP Auth = Predefined` | n8n credential used to sign the HTTP request. |
+| `Generic Auth Type` | Yes | `HTTP Auth = Generic` | Generic auth credential used to sign the HTTP request. |
+| `Interrupt On DTMF` | No | Always | Interrupt playback on inbound DTMF. |
+| `Interrupt On Voice` | No | Always | Interrupt playback on inbound voice activity. |
 
-- `Binary`
-- `File`
-- `HTTP`
+### Options
 
-### Source type: `Binary`
+| Option | Shown when | Description |
+| --- | --- | --- |
+| `Leg ID` | Always | Explicit target leg. |
+| `HTTP Method` | `Source Type = HTTP` | `GET`, `POST`, or `PUT`. |
+| `HTTP Headers` | `Source Type = HTTP` | Extra HTTP headers. |
+| `Voice Threshold` | `Interrupt On Voice = on` | Voice activity threshold. |
+| `Voice Duration (ms)` | `Interrupt On Voice = on` | Voice activity duration required to trigger interruption. |
+| `Stop Other Media` | Always | Stop other active media on the same leg first. |
+| `Ducking Factor` | Always | Concurrent playback ducking control. |
+| `Execution Mode` | Always | `Blocking` or `Background`. |
 
-Fields:
+### Output
 
-- `Binary Property`
-
-The action reads base64 media data from the current item binary property.
-
-### Source type: `File`
-
-Fields:
-
-- `File Path`
-
-The path can be absolute or relative to the n8n host filesystem.
-
-### Source type: `HTTP`
-
-Fields:
-
-- `URL`
-- `HTTP Auth`
-- optionally `Credential Type` or `Generic Auth Type`
-
-HTTP auth modes:
-
-- `None`
-- `Predefined`
-- `Generic`
-
-HTTP options:
-
-- `HTTP Method`
-- `HTTP Headers`
-
-The node normalizes the authenticated request before handing it to the runtime. In practice, this means the runtime receives the resolved URL and headers, not the original auth selector fields.
-
-### Interrupt options
-
-- `Interrupt On DTMF`
-- `Interrupt On Voice`
-
-If `Interrupt On Voice` is enabled, additional options appear:
-
-- `Voice Threshold`
-- `Voice Duration (ms)`
-
-### Output behavior
-
-#### Background mode
-
-Single `Result` branch, typically with:
-
-- `mediaId`
-- `legId`
-
-#### Blocking mode
-
-Two branches:
-
-- `Interrupted`
-- `Completed`
-
-`Interrupted` can include:
-
-- `mediaId`
-- `legId`
-- `interruptReason`
-- `digit`
-
-`Completed` includes:
-
-- `mediaId`
-- `legId`
+| Branch | When used | Typical fields |
+| --- | --- | --- |
+| `Result` | `Execution Mode = Background` | `mediaId`, `legId`, optional `sipPbx.mediaId`, optional `sipPbx.legId` |
+| `Interrupted` | `Execution Mode = Blocking` | `mediaId`, `legId`, `interruptReason`, optional `digit` |
+| `Completed` | `Execution Mode = Blocking` | `mediaId`, `legId` |
 
 ## Operation: `Play Tone`
 
-### Purpose
+### Parameters
 
-Generates tones inside the daemon.
+| Parameter | Required | Shown when | Description |
+| --- | --- | --- | --- |
+| `Tone` | Yes | Always | Built-in preset or `Custom`. |
+| `Custom Tone` | Yes | `Tone = Custom` | Tone pattern syntax `<freqs>/<durationMs>,...`. |
+| `Repeat Forever` | No | Always | Infinite tone playback. |
+| `Interrupt On DTMF` | No | Always | Interrupt on inbound DTMF. |
+| `Interrupt On Voice` | No | Always | Interrupt on inbound voice activity. |
 
-### Tone choices
+### Options
 
-Built-in presets:
+| Option | Shown when | Description |
+| --- | --- | --- |
+| `Leg ID` | Always | Explicit target leg. |
+| `Voice Threshold` | `Interrupt On Voice = on` | Voice activity threshold. |
+| `Voice Duration (ms)` | `Interrupt On Voice = on` | Voice activity duration required to trigger interruption. |
+| `Stop Other Media` | Always | Stop other active media on the same leg first. |
+| `Ducking Factor` | Always | Concurrent playback ducking control. |
+| `Execution Mode` | Always | `Blocking` or `Background`. |
 
-- `Ringback`
-- `Busy`
-- `Congestion`
+### Output
 
-Or:
-
-- `Custom`
-
-### Custom tone syntax
-
-Syntax:
-
-`<freqs>/<durationMs>,...`
-
-Examples:
-
-- `440+480/2000,0/4000`
-- `480+620/500,0/500`
-
-Rules:
-
-- use `+` to mix frequencies
-- use `0` for silence
-
-### Other parameters
-
-- `Repeat Forever`
-- `Interrupt On DTMF`
-- `Interrupt On Voice`
-
-If `Interrupt On Voice` is enabled:
-
-- `Voice Threshold`
-- `Voice Duration (ms)`
-
-### Output behavior
-
-#### Background mode
-
-Single `Result` branch with the created `mediaId`.
-
-#### Blocking mode, normal tone
-
-Branches:
-
-- `Interrupted`
-- `Completed`
-
-#### Blocking mode with `Repeat Forever = true`
-
-Single `Interrupted` branch only.
-
-This is intentional: an infinite tone is expected to stop only because something interrupted it.
+| Branch | When used | Typical fields |
+| --- | --- | --- |
+| `Result` | `Execution Mode = Background` | `mediaId`, `legId` |
+| `Interrupted` | `Execution Mode = Blocking` | `mediaId`, `legId`, `interruptReason`, optional `digit` |
+| `Completed` | `Execution Mode = Blocking` and finite tone | `mediaId`, `legId` |
 
 ## Operation: `Record Audio`
 
-### Purpose
+### Parameters
 
-Starts an explicit recording media job.
+| Parameter | Required | Shown when | Description |
+| --- | --- | --- | --- |
+| `Interrupt On DTMF` | No | Always | Interrupt recording on inbound DTMF. |
+| `Interrupt On Silence` | No | Always | Interrupt recording on silence. |
+| `Max Duration (Seconds)` | No | Always | Recording duration cap. |
+| `File Format` | Yes | Always | `WAV`, `MP3`, `Opus`, or `OGG`. |
+| `Output Type` | Yes | Always | `Binary`, `File`, or `HTTP`. |
+| `Binary Property` | Yes | `Output Type = Binary` | Item binary property to write into. |
+| `File Path` | Yes | `Output Type = File` | Output file path on the n8n host. |
+| `URL` | Yes | `Output Type = HTTP` | Upload destination URL. |
+| `HTTP Auth` | No | `Output Type = HTTP` | `None`, `Predefined`, or `Generic`. |
+| `Credential Type` | Yes | `HTTP Auth = Predefined` | n8n credential used to sign the HTTP request. |
+| `Generic Auth Type` | Yes | `HTTP Auth = Generic` | Generic auth credential used to sign the HTTP request. |
 
-### Main parameters
+### Options
 
-- `Interrupt On DTMF`
-- `Interrupt On Silence`
-- `Max Duration (Seconds)`
-- `File Format`
-- `Output Type`
+| Option | Shown when | Description |
+| --- | --- | --- |
+| `Leg ID` | Always | Explicit target leg. |
+| `HTTP Method` | `Output Type = HTTP` | `POST` or `PUT`. |
+| `HTTP Headers` | `Output Type = HTTP` | Extra HTTP headers. |
+| `Silence Threshold` | `Interrupt On Silence = on` | Silence detection threshold. |
+| `Silence Duration (ms)` | `Interrupt On Silence = on` | Silence duration required to stop recording. |
+| `Stop Other Media` | Always | Stop other active media on the same leg first. |
+| `Execution Mode` | Always | `Blocking` or `Background`. |
+| `WAV Sample Rate` | `File Format = WAV` | WAV output sample rate. |
+| `WAV Bit Depth` | `File Format = WAV` | WAV output bit depth. |
+| `Compressed Sample Rate` | `File Format = MP3`, `Opus`, or `OGG` | Output sample rate for compressed formats. |
+| `Compressed Bitrate` | `File Format = MP3`, `Opus`, or `OGG` | Output bitrate for compressed formats. |
 
-### File formats
+### Output
 
-- `WAV`
-- `MP3`
-- `Opus`
-- `OGG`
-
-### Output types
-
-- `Binary`
-- `File`
-- `HTTP`
-
-### Output type: `Binary`
-
-Fields:
-
-- `Binary Property`
-
-### Output type: `File`
-
-Fields:
-
-- `File Path`
-
-### Output type: `HTTP`
-
-Fields:
-
-- `URL`
-- `HTTP Auth`
-- `HTTP Method`
-- `HTTP Headers`
-
-Auth modes:
-
-- `None`
-- `Predefined`
-- `Generic`
-
-As with `Play Audio`, the node resolves auth into normalized URL and headers before calling the runtime.
-
-### Silence interruption
-
-If `Interrupt On Silence` is enabled, the action also shows:
-
-- `Silence Threshold`
-- `Silence Duration (ms)`
-
-### Format-specific options
-
-For `WAV`:
-
-- `WAV Sample Rate`
-- `WAV Bit Depth`
-
-For `MP3`, `Opus`, or `OGG`:
-
-- `Compressed Sample Rate`
-- `Compressed Bitrate`
-
-### Output behavior
-
-#### Background mode
-
-Single `Result` branch, typically with:
-
-- `mediaId`
-- `legId`
-
-#### Blocking mode
-
-Branches:
-
-- `Interrupted`
-- `Completed`
-
-Possible payload fields:
-
-- `mediaId`
-- `legId`
-- `interruptReason`
-- `digit`
-- `filePath`
-- `failed`
-
-### Materialized binary output
-
-When the runtime returns finished recording bytes, the node can materialize them into `item.binary` using the returned binary property name.
-
-Practical implication:
-
-- a blocking binary recording can leave you with both structured JSON metadata and a real binary attachment in the outgoing n8n item
+| Branch | When used | Typical fields |
+| --- | --- | --- |
+| `Result` | `Execution Mode = Background` | `mediaId`, `legId` |
+| `Interrupted` | `Execution Mode = Blocking` | `mediaId`, `legId`, `interruptReason`, optional `digit` |
+| `Completed` | `Execution Mode = Blocking` | `mediaId`, `legId`, optional `durationMs`, optional `bytesProduced`, optional `filePath` |
 
 ## Operation: `Stop Media`
 
-### Purpose
-
-Stops media either by `mediaId` or by `legId`.
-
 ### Parameters
 
-Main field:
-
-- `Target`
-
-Values:
-
-- `Media ID`
-- `Leg ID`
-
-Options:
-
-- `Media ID` or `Leg ID`
-- `Reason`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Target` | Yes | `Media ID` or `Leg ID`. |
+| `Options -> Media ID` | Yes when `Target = Media ID` | Explicit media operation to stop. |
+| `Options -> Leg ID` | Yes when `Target = Leg ID` | Stop active media on this leg. |
+| `Options -> Reason` | No | User-defined stop reason. |
 
 ### Output
 
-Single `Result` branch with:
-
-- `legId`
-- optionally `mediaId`
-
-Use `Target = Leg ID` when you do not know the exact media job but want to stop media affecting a leg.
+| Branch | Typical fields |
+| --- | --- |
+| `Result` | `mediaId`, optional `legId`, optional `reason` |
 
 ## Operation: `Wait Media`
 
-### Purpose
-
-Waits for one or more media jobs to finish or be interrupted.
-
 ### Parameters
 
-- `Timeout (Seconds)`
-- optional `Media IDs`
-
-Resolution behavior:
-
-- if `Media IDs` is filled, those values are used
-- otherwise the action falls back to `item.json.mediaId` then `item.json.sipPbx.mediaId`
-
-### Output branches
-
-| Branch | Meaning |
-| --- | --- |
-| `Interrupted` | Media ended because something interrupted it |
-| `Timeout` | No terminal event arrived in time |
-| `Completed` | Media finished normally |
-
-### Payload behavior
-
-`Interrupted` can include:
-
-- `mediaId`
-- `legId`
-- `interruptReason`
-- `digit`
-- `filePath`
-
-`Completed` can include:
-
-- `mediaId`
-- `legId`
-- `filePath`
-- `failed`
-
-`Timeout` emits an empty payload by design. Do not assume `mediaId` or `legId` will be present on that branch.
-
-## Operation: `Send DTMF`
-
-### Purpose
-
-Sends DTMF digits to a live leg.
-
-### Parameters
-
-Main field:
-
-- `Digits`
-
-Options:
-
-- `Leg ID`
-- `Method`
-- `Duration (ms)`
-- `Gap (ms)`
-
-Supported methods:
-
-- `Auto`
-- `RFC2833`
-- `SIP INFO`
-- `Inband`
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Timeout (Seconds)` | No | Maximum wait time before the action takes the `Timeout` branch. |
+| `Media IDs` | No | Explicit wait target list. If empty, resolves from `item.json.mediaId`, then `item.json.sipPbx.mediaId`. |
 
 ### Output
 
-Single `Result` branch with:
+| Branch | Typical fields |
+| --- | --- |
+| `Interrupted` | `mediaId`, `legId`, `interruptReason`, optional `digit` |
+| `Timeout` | `mediaId`, optional `legId`, `eventType = "timeout"` |
+| `Completed` | `mediaId`, `legId`, optional `durationMs`, optional `bytesProduced`, optional `filePath` |
 
-- `legId`
+## Operation: `Send DTMF`
 
-The action output is intentionally minimal. Build logic from successful completion rather than expecting the sent digits or method to be repeated in the output item.
+### Parameters
 
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `Digits` | Yes | DTMF string to send. |
+| `Options -> Leg ID` | No | Explicit target leg. If omitted, resolves from current item leg metadata. |
+| `Options -> Method` | No | `Auto`, `RFC2833`, `SIP INFO`, or `Inband`. |
+| `Options -> Duration (ms)` | No | Per-digit duration. |
+| `Options -> Gap (ms)` | No | Gap between digits. |
+
+### Output
+
+| Branch | Fields |
+| --- | --- |
+| `Result` | `legId`, `digits` |

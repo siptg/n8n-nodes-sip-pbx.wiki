@@ -30,22 +30,26 @@ This wiki documents the public node contract exposed to users:
 - common end-to-end workflow patterns
 - operational caveats and troubleshooting
 
-Where behavior matters, this documentation follows the code and the repository test suite for version `0.1.0`.
+Where behavior matters, this documentation follows the code and the repository test suite.
 
 ## Recommended Reading Order
 
 1. [Installation and Requirements](Installation-and-Requirements)
 2. [Core Concepts](Core-Concepts)
 3. [SIP Connection Credential](SIP-Connection-Credential)
-4. [SIP PBX Trigger](SIP-PBX-Trigger)
-5. [SIP PBX Call Actions](SIP-PBX-Call-Actions)
-6. [SIP PBX Dial Actions](SIP-PBX-Dial-Actions)
-7. [SIP PBX Media Actions](SIP-PBX-Media-Actions)
-8. [SIP PBX Queue Actions](SIP-PBX-Queue-Actions)
-9. [SIP PBX Respond Actions](SIP-PBX-Respond-Actions)
-10. [AI and WebSocket Legs](AI-and-WebSocket-Legs)
-11. [Scenarios and Recipes](Scenarios-and-Recipes)
-12. [Troubleshooting](Troubleshooting)
+4. [SIP PBX Trigger Overview](SIP-PBX-Trigger)
+5. [Trunk Event Trigger](SIP-PBX-Trigger-Trunk-Event)
+6. [Extension Event Trigger](SIP-PBX-Trigger-Extension-Event)
+7. [Queue Event Trigger](SIP-PBX-Trigger-Queue-Event)
+8. [AI Tool Call Trigger](SIP-PBX-Trigger-AI-Tool-Call)
+9. [SIP PBX Call Actions](SIP-PBX-Call-Actions)
+10. [SIP PBX Dial Actions](SIP-PBX-Dial-Actions)
+11. [SIP PBX Media Actions](SIP-PBX-Media-Actions)
+12. [SIP PBX Queue Actions](SIP-PBX-Queue-Actions)
+13. [SIP PBX Global Recording](SIP-PBX-Recording-Actions)
+14. [AI and WebSocket Legs](AI-and-WebSocket-Legs)
+15. [Scenarios and Recipes](Scenarios-and-Recipes)
+16. [Troubleshooting](Troubleshooting)
 
 ## Quick Summary
 
@@ -65,6 +69,12 @@ From a workflow point of view, most node chaining is built around these rules:
 - queue routing is daemon-owned, not workflow-owned
 - WebSocket legs behave like normal PBX legs and can be bridged, waited on, and controlled
 
+`AI and WebSocket Legs` documents:
+
+- `Dial -> Make Call` in `Mode = WebSocket`
+- `AI -> Attach Voice Agent`
+- `AI -> Invoke AI Tool`
+
 ## Current Scope and Practical Limits
 
 - This package is intended for self-hosted n8n.
@@ -77,4 +87,3 @@ From a workflow point of view, most node chaining is built around these rules:
 - Project homepage: <https://github.com/siptg/n8n-nodes-sip-pbx>
 - npm package: <https://www.npmjs.com/package/n8n-nodes-sip-pbx>
 - Issue tracker: <https://github.com/siptg/n8n-nodes-sip-pbx/issues>
-

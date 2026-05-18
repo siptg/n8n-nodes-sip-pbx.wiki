@@ -1,5 +1,3 @@
-# Part 2 / Step 2. Trunk to Extension and Internal Outbound
-
 Import: [part-2-step-2-trunk-to-extension-and-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-2-trunk-to-extension-and-internal-outbound.json)
 
 ## Goal

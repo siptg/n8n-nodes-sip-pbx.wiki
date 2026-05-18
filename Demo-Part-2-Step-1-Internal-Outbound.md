@@ -1,5 +1,3 @@
-# Part 2 / Step 1. Internal Outbound
-
 Import: [part-2-step-1-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-1-internal-outbound.json)
 
 ## Goal

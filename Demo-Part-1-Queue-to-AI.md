@@ -1,13 +1,11 @@
-# Part 1. Queue to AI
-
 This part stays entirely inside the queue/offline line.
 
 ## Steps
 
 | Step | Import | Completes |
 | --- | --- | --- |
-| `1` | [Part 1 / Step 1](Demo-Part-1-Step-1-Trunk-to-Queue-Basic) | queue placement, hold loop, direct agent attempt, plain offline announcement |
-| `2` | [Part 1 / Step 2](Demo-Part-1-Step-2-Trunk-to-Queue-With-AI-Offline) | the same queue line, but with offline upgraded to an immediate AI handoff |
+| 1 | [Part 1 / Step 1](Demo-Part-1-Step-1-Trunk-to-Queue-Basic) | queue placement, hold loop, direct agent attempt, plain offline announcement |
+| 2 | [Part 1 / Step 2](Demo-Part-1-Step-2-Trunk-to-Queue-With-AI-Offline) | the same queue line, but with offline upgraded to an immediate AI handoff |
 
 ## Why This Works
 

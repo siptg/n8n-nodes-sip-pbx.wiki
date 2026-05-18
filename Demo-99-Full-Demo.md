@@ -1,5 +1,3 @@
-# 99. Full Demo
-
 Import: [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json)
 
 ## Goal

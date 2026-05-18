@@ -1,5 +1,3 @@
-# Part 3 / Step 1. Routing, Queue, and AI Base
-
 Import: [part-3-step-1-routing-queue-ai-base.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-1-routing-queue-ai-base.json)
 
 ## Goal

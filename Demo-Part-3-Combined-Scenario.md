@@ -1,15 +1,13 @@
-# Part 3. Combined Scenario
-
 This part recombines the queue/AI line with the routing/outbound line, then layers recording, tools, and callback.
 
 ## Steps
 
 | Step | Import | Completes |
 | --- | --- | --- |
-| `1` | [Part 3 / Step 1](Demo-Part-3-Step-1-Routing-Queue-AI-Base) | extension-first inbound front door, internal outbound, basic queue, and offline AI |
-| `2` | [Part 3 / Step 2](Demo-Part-3-Step-2-Routing-Queue-AI-Recording) | step 1 plus recording, but still without external AI tools |
-| `3` | [Part 3 / Step 3](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) | step 2 plus attached voice-agent tools |
-| `4` | [Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) | step 3 plus callback-enabled queue behavior |
+| 1 | [Part 3 / Step 1](Demo-Part-3-Step-1-Routing-Queue-AI-Base) | extension-first inbound front door, internal outbound, basic queue, and offline AI |
+| 2 | [Part 3 / Step 2](Demo-Part-3-Step-2-Routing-Queue-AI-Recording) | step 1 plus recording, but still without external AI tools |
+| 3 | [Part 3 / Step 3](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) | step 2 plus attached voice-agent tools |
+| 4 | [Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) | step 3 plus callback-enabled queue behavior |
 
 ## Why This Works
 

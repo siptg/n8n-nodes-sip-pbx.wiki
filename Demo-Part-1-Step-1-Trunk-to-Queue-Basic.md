@@ -1,5 +1,3 @@
-# Part 1 / Step 1. Trunk to Queue Basic
-
 Import: [part-1-step-1-trunk-to-queue-basic.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-1-step-1-trunk-to-queue-basic.json)
 
 ## Goal

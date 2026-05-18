@@ -1,5 +1,3 @@
-# Part 3 / Step 2. Routing, Queue, AI, and Recording
-
 Import: [part-3-step-2-routing-queue-ai-recording.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-2-routing-queue-ai-recording.json)
 
 ## Goal

@@ -25,7 +25,7 @@
 ### Advanced
 
 - [Demo Walkthrough](Demo-Walkthrough)
-- [Demo Setup](Demo-00-Setup)
+- [Demo Setup](Demo-Setup)
 - [Part 1. Queue to AI](Demo-Part-1-Queue-to-AI)
 - [Part 2. Routing and Outbound](Demo-Part-2-Routing-and-Outbound)
 - [Part 3. Combined Scenario](Demo-Part-3-Combined-Scenario)

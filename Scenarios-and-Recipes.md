@@ -3,7 +3,7 @@
 If you want importable workflows that build up to the canonical demo, start here instead of treating this page as a tutorial:
 
 - [Demo Walkthrough](Demo-Walkthrough)
-- [Demo Setup](Demo-00-Setup)
+- [Demo Setup](Demo-Setup)
 - [Full Demo](Demo-Full)
 
 ## 1. Inbound IVR on a Trunk

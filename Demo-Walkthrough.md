@@ -8,7 +8,7 @@ Reason:
 
 ## Start Here
 
-1. [Demo Setup](Demo-00-Setup)
+1. [Demo Setup](Demo-Setup)
 2. [Part 1. Queue to AI](Demo-Part-1-Queue-to-AI)
 3. [Part 2. Routing and Outbound](Demo-Part-2-Routing-and-Outbound)
 4. [Part 3. Combined Scenario](Demo-Part-3-Combined-Scenario)

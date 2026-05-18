@@ -48,6 +48,31 @@
         <path d="m291.1 202.8h283.7c14.91 0 27.41 12.02 27.41 27.41v339.5c0 14.91-12.5 27.41-27.41 27.41h-283.7c4.809-7.214 7.214-15.87 7.214-25.01v-344.3c0-9.137-2.405-17.79-7.214-25.01z"/>
       </g>
     </symbol>
+    <symbol id="std_switch" viewBox="0 0 24 24">
+      <path fill="none" stroke="#5fabf7" stroke-width="1.5" d="M21.5 5.25H2M21.5 18.75h-7.01a3 3 0 0 1-2.876-2.148L8.886 7.398A3 3 0 0 0 6.01 5.25H2"/>
+      <path fill="none" stroke="#5fabf7" stroke-width="1.5" d="M21.5 12h-9.01a3 3 0 0 1-2.876-2.148l-.728-2.454A3 3 0 0 0 6.01 5.25H2"/>
+      <path fill="none" stroke="#5fabf7" stroke-width="1.5" d="m19 9.5 2.5 2.5-2.5 2.5M19 2.75l2.5 2.5-2.5 2.5M19 16.25l2.5 2.5-2.5 2.5"/>
+    </symbol>
+    <symbol id="std_no_operation" viewBox="0 0 24 24">
+      <path fill="none" stroke="#bbb" stroke-width="1.5" d="M2.5 12h13M14 19.5l7.5-7.5L14 4.5"/>
+      <path fill="none" stroke="#bbb" stroke-width="1.5" d="m8 19.5 7.5-7.5L8 4.5"/>
+    </symbol>
+    <symbol id="std_if" viewBox="0 0 24 24">
+      <path fill="none" stroke="#00866f" stroke-width="1.5" d="M21.5 5.75H2M21.5 18.25h-7.06a3 3 0 0 1-2.857-2.086L8.917 7.836A3 3 0 0 0 6.06 5.75H2M18.5 2.75l3 3-3 3"/>
+      <path fill="none" stroke="#00866f" stroke-width="1.5" d="m18.5 15.25 3 3-3 3"/>
+    </symbol>
+    <symbol id="std_edit_fields" viewBox="0 0 24 24">
+      <path fill="#3a42e9" d="M12.268 4.343 11.11 5.5H5.75a.75.75 0 0 0-.75.75v12c0 .414.336.75.75.75h12a.75.75 0 0 0 .75-.75v-5.361l1.156-1.157H20v6.518a2.25 2.25 0 0 1-2.25 2.25h-12a2.25 2.25 0 0 1-2.25-2.25v-12A2.25 2.25 0 0 1 5.75 4h6.518z"/>
+      <path fill="none" stroke="#3a42e9" stroke-width="1.5" d="M17.19 3.31a1.5 1.5 0 0 1 2.12 0l1.38 1.38a1.5 1.5 0 0 1 0 2.12l-8 8a1.5 1.5 0 0 1-1.061.44H8.75v-2.879c0-.398.158-.779.44-1.06zM15.75 4.75l3.5 3.5"/>
+    </symbol>
+    <symbol id="std_simple_memory" viewBox="0 0 24 24">
+      <path fill="none" stroke="#323232" stroke-width="1.5" d="M5.25 20.25h13.5a1.5 1.5 0 0 0 1.5-1.5V5.25a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v13.5a1.5 1.5 0 0 0 1.5 1.5ZM3.75 9.25h16.5M3.75 14.75h16.5M15 17.25h3M15 11.75h3M15 6.25h3"/>
+    </symbol>
+    <symbol id="std_http_request" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.75" fill="none" stroke="#3a42e9" stroke-width="1.5"/>
+      <ellipse cx="12" cy="12" fill="none" stroke="#3a42e9" stroke-width="1.5" rx="3.75" ry="8.75"/>
+      <path fill="none" stroke="#3a42e9" stroke-width="1.5" d="M3 12h18"/>
+    </symbol>
     <style>
       .n{fill:none;stroke:#9a9a9a;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
     </style>
@@ -1241,7 +1266,7 @@
   <use width="5.951072" height="5.951085" x="340.328708" y="183.61151" href="#a"/>
   <use width="5.951072" height="5.951085" x="376.035296" y="188.372241" href="#a"/>
   <use width="5.951072" height="5.951085" x="154.654852" y="214.557057" href="#a"/>
-  <use width="5.951072" height="5.951085" x="123.709204" y="226.459282" href="#a"/>
+  <use width="5.951072" height="5.951085" x="123.709204" y="226.459282" href="#std_switch"/>
   <use width="5.951072" height="5.951085" x="185.600499" y="226.459285" href="#a"/>
   <use width="5.951072" height="5.951085" x="92.763548" y="238.361495" href="#a"/>
   <use width="5.951072" height="5.951085" x="154.654852" y="238.361495" href="#a"/>
@@ -1255,11 +1280,11 @@
   <use width="5.951072" height="5.951085" x="92.763548" y="288.350617" href="#a"/>
   <use width="5.951072" height="5.951085" x="226.0679" y="314.535373" href="#a"/>
   <use width="5.951072" height="5.951085" x="287.959196" y="314.535373" href="#a"/>
-  <use width="5.951072" height="5.951085" x="195.12225" y="316.915765" href="#a"/>
-  <use width="5.951072" height="5.951085" x="226.067897" y="338.339653" href="#a"/>
+  <use width="5.951072" height="5.951085" x="195.12225" y="316.915765" href="#std_if"/>
+  <use width="5.951072" height="5.951085" x="226.067897" y="338.339653" href="#std_edit_fields"/>
   <use width="5.951072" height="5.951085" x="287.959196" y="338.339641" href="#a"/>
-  <use width="5.951072" height="5.951085" x="195.12225" y="340.720213" href="#a"/>
-  <use width="5.951072" height="5.951085" x="133.230944" y="350.241877" href="#a"/>
+  <use width="5.951072" height="5.951085" x="195.12225" y="340.720213" href="#std_if"/>
+  <use width="5.951072" height="5.951085" x="133.230944" y="350.241877" href="#std_no_operation"/>
   <use width="5.951072" height="5.951085" x="164.176602" y="350.241877" href="#a"/>
   <use width="5.951072" height="5.951085" x="257.013548" y="357.383234" href="#a"/>
   <use width="5.951072" height="5.951085" x="226.0679" y="362.14409" href="#a"/>
@@ -1267,21 +1292,21 @@
   <use width="5.951072" height="5.951085" x="195.122247" y="364.524457" href="#a"/>
   <use width="5.951072" height="5.951085" x="226.0679" y="385.948322" href="#a"/>
   <use width="5.951072" height="5.951085" x="287.959196" y="385.948322" href="#a"/>
-  <use width="5.951072" height="5.951085" x="195.12225" y="388.328917" href="#a"/>
+  <use width="5.951072" height="5.951085" x="195.12225" y="388.328917" href="#std_if"/>
   <use width="5.951072" height="5.951085" x="92.763548" y="412.133234" href="#a"/>
   <use width="5.951072" height="5.951085" x="164.176602" y="414.513541" href="#a"/>
   <use width="5.951072" height="5.951085" x="195.122247" y="414.513541" href="#a"/>
   <use width="5.951072" height="5.951085" x="226.0679" y="414.513541" href="#a"/>
   <use width="5.951072" height="5.951085" x="257.013548" y="414.513541" href="#a"/>
   <use width="5.951072" height="5.951085" x="286.768976" y="414.513541" href="#a"/>
-  <use width="5.951072" height="5.951085" x="133.230944" y="416.894101" href="#a"/>
-  <use width="5.951072" height="5.951085" x="279.627668" y="444.269077" href="#a"/>
-  <use width="5.951072" height="5.951085" x="293.910284" y="444.269077" href="#a"/>
-  <use width="5.951072" height="5.951085" x="308.192852" y="444.269077" href="#a"/>
+  <use width="5.951072" height="5.951085" x="133.230944" y="416.894101" href="#std_if"/>
+  <use width="5.951072" height="5.951085" x="279.627668" y="444.269077" href="#std_simple_memory"/>
+  <use width="5.951072" height="5.951085" x="293.910284" y="444.269077" href="#std_http_request"/>
+  <use width="5.951072" height="5.951085" x="308.192852" y="444.269077" href="#std_http_request"/>
   <use width="5.951072" height="5.951085" x="322.475552" y="444.269077" href="#a"/>
   <use width="5.951072" height="5.951085" x="336.758132" y="444.269077" href="#a"/>
   <use width="5.951072" height="5.951085" x="154.654852" y="462.122221" href="#a"/>
-  <use width="5.951072" height="5.951085" x="123.709204" y="474.024469" href="#a"/>
+  <use width="5.951072" height="5.951085" x="123.709204" y="474.024469" href="#std_if"/>
   <use width="5.951072" height="5.951085" x="92.763548" y="474.024457" href="#a"/>
   <use width="5.951072" height="5.951085" x="154.654852" y="485.926693" href="#a"/>
   <use width="5.951072" height="5.951085" x="92.763548" y="519.252842" href="#a"/>

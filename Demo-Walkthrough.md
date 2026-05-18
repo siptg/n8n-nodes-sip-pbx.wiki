@@ -12,7 +12,7 @@ Reason:
 2. [Part 1. Queue to AI](Demo-Part-1-Queue-to-AI)
 3. [Part 2. Routing and Outbound](Demo-Part-2-Routing-and-Outbound)
 4. [Part 3. Combined Scenario](Demo-Part-3-Combined-Scenario)
-5. [99. Full Demo](Demo-99-Full-Demo)
+5. [Full Demo](Demo-Full)
 
 ## Part Map
 
@@ -37,4 +37,4 @@ The walkthrough now consists of exactly eight examples:
 | 3.3 | [Part 3 / Step 3. Routing, Queue, Recording, and AI Tools](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) |
 | 3.4 | [Part 3 / Step 4. Routing, Queue, Recording, AI Tools, and Callback](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) |
 
-The canonical final workflow remains [99. Full Demo](Demo-99-Full-Demo).
+The canonical final workflow remains [Full Demo](Demo-Full).

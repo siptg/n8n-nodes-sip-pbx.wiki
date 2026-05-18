@@ -41,4 +41,4 @@ Add the final queue callback layer on top of the already combined routing, recor
 
 ## Final Result
 
-This example is the assembled walkthrough endpoint. The canonical full workflow remains [99. Full Demo](Demo-99-Full-Demo).
+This example is the assembled walkthrough endpoint. The canonical full workflow remains [Full Demo](Demo-Full).

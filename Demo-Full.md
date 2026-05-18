@@ -42,7 +42,7 @@ The full-demo workflow represents the same functional scenario, but with a diffe
 
 ## When To Use This Workflow
 
-Use this workflow when you want:
+Use this demo full workflow when you want:
 
 - the exact canonical workflow from the repository
 - the workflow that the walkthrough examples are derived from

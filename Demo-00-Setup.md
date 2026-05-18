@@ -6,7 +6,7 @@ All walkthrough JSON assets live under `demo/` in the wiki repository.
 
 The canonical source workflow is:
 
-- [99. Full Demo](Demo-99-Full-Demo)
+- [Full Demo](Demo-Full)
 
 The smaller examples are generated from that workflow and keep the same real values where possible.
 
@@ -50,7 +50,7 @@ The walkthrough now consists of eight fixed examples, grouped into three parts:
 | [Part 3 / Step 2](Demo-Part-3-Step-2-Routing-Queue-AI-Recording) | Part 3 recording step |
 | [Part 3 / Step 3](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) | Part 3 tools step |
 | [Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) | Part 3 callback step |
-| [99. Full Demo](Demo-99-Full-Demo) | final full workflow |
+| [Full Demo](Demo-Full) | final full workflow |
 
 Every step page or part page now explains not only what changes, but also why the selected node behavior works.
 

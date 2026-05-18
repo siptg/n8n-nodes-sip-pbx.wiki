@@ -10,10 +10,10 @@ This file is not another learning step after Part 3. It is the source-of-truth w
 
 [Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) is the assembled walkthrough endpoint.
 
-`99-full-demo.json` represents the same functional scenario, but with a different purpose:
+The full-demo workflow represents the same functional scenario, but with a different purpose:
 
 - Part 3 / Step 4 exists to teach the final composition
-- `99-full-demo.json` exists to preserve the exact canonical workflow as authored in the repository
+- the full-demo workflow exists to preserve the exact canonical workflow as authored in the repository
 
 ## What This Workflow Contains
 
@@ -42,7 +42,7 @@ This file is not another learning step after Part 3. It is the source-of-truth w
 
 ## When To Use This Workflow
 
-Use `99-full-demo.json` when you want:
+Use this workflow when you want:
 
 - the exact canonical workflow from the repository
 - the workflow that the walkthrough examples are derived from

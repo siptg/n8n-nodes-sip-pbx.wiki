@@ -6,7 +6,7 @@ All walkthrough JSON assets live under `demo/` in the wiki repository.
 
 The canonical source workflow is:
 
-- [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json)
+- [99. Full Demo](Demo-99-Full-Demo)
 
 The smaller examples are generated from that workflow and keep the same real values where possible.
 

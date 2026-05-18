@@ -29,4 +29,4 @@ Step 3:
 Step 4:
 
 - callback is deliberately last, because it changes queue state and dispatch semantics the most
-- the resulting assembled workflow matches the canonical [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json)
+- the resulting assembled workflow matches the canonical [99. Full Demo](Demo-99-Full-Demo)

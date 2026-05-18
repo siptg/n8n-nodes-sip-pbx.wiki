@@ -37,4 +37,4 @@ The walkthrough now consists of exactly eight examples:
 | 3.3 | [Part 3 / Step 3. Routing, Queue, Recording, and AI Tools](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) |
 | 3.4 | [Part 3 / Step 4. Routing, Queue, Recording, AI Tools, and Callback](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) |
 
-The canonical final workflow remains [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json).
+The canonical final workflow remains [99. Full Demo](Demo-99-Full-Demo).

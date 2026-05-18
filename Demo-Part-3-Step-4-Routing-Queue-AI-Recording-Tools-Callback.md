@@ -41,4 +41,4 @@ Add the final queue callback layer on top of the already combined routing, recor
 
 ## Final Result
 
-This example is the assembled walkthrough endpoint. The canonical full workflow remains [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json).
+This example is the assembled walkthrough endpoint. The canonical full workflow remains [99. Full Demo](Demo-99-Full-Demo).

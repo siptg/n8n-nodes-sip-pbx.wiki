@@ -1,6 +1,6 @@
 # Part 2 / Step 1. Internal Outbound
 
-Import: [part-2-step-1-internal-outbound.json](part-2-step-1-internal-outbound.json)
+Import: [part-2-step-1-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-1-internal-outbound.json)
 
 ## Goal
 
@@ -35,4 +35,4 @@ Complete the smallest extension-originated outbound scenario:
 
 ## What The Next Example Adds
 
-[Part 2 / Step 2](part-2-step-2-trunk-to-extension-and-internal-outbound) combines this outbound line with the inbound extension front door.
+[Part 2 / Step 2](Demo-Part-2-Step-2-Trunk-to-Extension-and-Internal-Outbound) combines this outbound line with the inbound extension front door.

@@ -1,6 +1,6 @@
 # Part 3 / Step 4. Routing, Queue, Recording, AI Tools, and Callback
 
-Import: [part-3-step-4-routing-queue-ai-recording-tools-callback.json](part-3-step-4-routing-queue-ai-recording-tools-callback.json)
+Import: [part-3-step-4-routing-queue-ai-recording-tools-callback.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-4-routing-queue-ai-recording-tools-callback.json)
 
 ## Goal
 
@@ -43,4 +43,4 @@ Add the final queue callback layer on top of the already combined routing, recor
 
 ## Final Result
 
-This example is the assembled walkthrough endpoint. The canonical full workflow remains [99-full-demo.json](99-full-demo.json).
+This example is the assembled walkthrough endpoint. The canonical full workflow remains [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json).

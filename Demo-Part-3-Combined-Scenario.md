@@ -6,10 +6,10 @@ This part recombines the queue/AI line with the routing/outbound line, then laye
 
 | Step | Import | Completes |
 | --- | --- | --- |
-| `1` | [Part 3 / Step 1](part-3-step-1-routing-queue-ai-base) | extension-first inbound front door, internal outbound, basic queue, and offline AI |
-| `2` | [Part 3 / Step 2](part-3-step-2-routing-queue-ai-recording) | step 1 plus recording, but still without external AI tools |
-| `3` | [Part 3 / Step 3](part-3-step-3-routing-queue-ai-recording-tools) | step 2 plus attached voice-agent tools |
-| `4` | [Part 3 / Step 4](part-3-step-4-routing-queue-ai-recording-tools-callback) | step 3 plus callback-enabled queue behavior |
+| `1` | [Part 3 / Step 1](Demo-Part-3-Step-1-Routing-Queue-AI-Base) | extension-first inbound front door, internal outbound, basic queue, and offline AI |
+| `2` | [Part 3 / Step 2](Demo-Part-3-Step-2-Routing-Queue-AI-Recording) | step 1 plus recording, but still without external AI tools |
+| `3` | [Part 3 / Step 3](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) | step 2 plus attached voice-agent tools |
+| `4` | [Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) | step 3 plus callback-enabled queue behavior |
 
 ## Why This Works
 
@@ -31,4 +31,4 @@ Step 3:
 Step 4:
 
 - callback is deliberately last, because it changes queue state and dispatch semantics the most
-- the resulting assembled workflow matches the canonical [99-full-demo.json](99-full-demo.json)
+- the resulting assembled workflow matches the canonical [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json)

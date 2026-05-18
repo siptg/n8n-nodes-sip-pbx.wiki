@@ -10,11 +10,11 @@ Reason:
 
 ## Start Here
 
-1. [Demo Setup](demo/00-demo-setup)
-2. [Part 1. Queue to AI](demo/part-1-queue-to-ai)
-3. [Part 2. Routing and Outbound](demo/part-2-routing-and-outbound)
-4. [Part 3. Combined Scenario](demo/part-3-combined-scenario)
-5. [99. Full Demo](demo/99-full-demo)
+1. [Demo Setup](Demo-00-Setup)
+2. [Part 1. Queue to AI](Demo-Part-1-Queue-to-AI)
+3. [Part 2. Routing and Outbound](Demo-Part-2-Routing-and-Outbound)
+4. [Part 3. Combined Scenario](Demo-Part-3-Combined-Scenario)
+5. [99. Full Demo](Demo-99-Full-Demo)
 
 ## Part Map
 
@@ -30,13 +30,13 @@ The walkthrough now consists of exactly eight examples:
 
 | Part | File |
 | --- | --- |
-| `Part 1 / Step 1` | [part-1-step-1-trunk-to-queue-basic.json](demo/part-1-step-1-trunk-to-queue-basic.json) |
-| `Part 1 / Step 2` | [part-1-step-2-trunk-to-queue-with-ai-offline.json](demo/part-1-step-2-trunk-to-queue-with-ai-offline.json) |
-| `Part 2 / Step 1` | [part-2-step-1-internal-outbound.json](demo/part-2-step-1-internal-outbound.json) |
-| `Part 2 / Step 2` | [part-2-step-2-trunk-to-extension-and-internal-outbound.json](demo/part-2-step-2-trunk-to-extension-and-internal-outbound.json) |
-| `Part 3 / Step 1` | [part-3-step-1-routing-queue-ai-base.json](demo/part-3-step-1-routing-queue-ai-base.json) |
-| `Part 3 / Step 2` | [part-3-step-2-routing-queue-ai-recording.json](demo/part-3-step-2-routing-queue-ai-recording.json) |
-| `Part 3 / Step 3` | [part-3-step-3-routing-queue-ai-recording-tools.json](demo/part-3-step-3-routing-queue-ai-recording-tools.json) |
-| `Part 3 / Step 4` | [part-3-step-4-routing-queue-ai-recording-tools-callback.json](demo/part-3-step-4-routing-queue-ai-recording-tools-callback.json) |
+| `Part 1 / Step 1` | [part-1-step-1-trunk-to-queue-basic.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-1-step-1-trunk-to-queue-basic.json) |
+| `Part 1 / Step 2` | [part-1-step-2-trunk-to-queue-with-ai-offline.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-1-step-2-trunk-to-queue-with-ai-offline.json) |
+| `Part 2 / Step 1` | [part-2-step-1-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-1-internal-outbound.json) |
+| `Part 2 / Step 2` | [part-2-step-2-trunk-to-extension-and-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-2-trunk-to-extension-and-internal-outbound.json) |
+| `Part 3 / Step 1` | [part-3-step-1-routing-queue-ai-base.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-1-routing-queue-ai-base.json) |
+| `Part 3 / Step 2` | [part-3-step-2-routing-queue-ai-recording.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-2-routing-queue-ai-recording.json) |
+| `Part 3 / Step 3` | [part-3-step-3-routing-queue-ai-recording-tools.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-3-routing-queue-ai-recording-tools.json) |
+| `Part 3 / Step 4` | [part-3-step-4-routing-queue-ai-recording-tools-callback.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-4-routing-queue-ai-recording-tools-callback.json) |
 
-The canonical final workflow remains [99-full-demo.json](demo/99-full-demo.json).
+The canonical final workflow remains [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json).

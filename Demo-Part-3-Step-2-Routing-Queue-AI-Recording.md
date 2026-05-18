@@ -1,6 +1,6 @@
 # Part 3 / Step 2. Routing, Queue, AI, and Recording
 
-Import: [part-3-step-2-routing-queue-ai-recording.json](part-3-step-2-routing-queue-ai-recording.json)
+Import: [part-3-step-2-routing-queue-ai-recording.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-2-routing-queue-ai-recording.json)
 
 ## Goal
 
@@ -38,4 +38,4 @@ Add recording as the next layer on top of the combined scenario:
 
 ## What The Next Example Adds
 
-[Part 3 / Step 3](part-3-step-3-routing-queue-ai-recording-tools) keeps this recording layer and adds the attached voice-agent tools.
+[Part 3 / Step 3](Demo-Part-3-Step-3-Routing-Queue-AI-Recording-Tools) keeps this recording layer and adds the attached voice-agent tools.

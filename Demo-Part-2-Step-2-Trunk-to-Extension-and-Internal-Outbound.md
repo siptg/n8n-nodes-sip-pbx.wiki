@@ -1,6 +1,6 @@
 # Part 2 / Step 2. Trunk to Extension and Internal Outbound
 
-Import: [part-2-step-2-trunk-to-extension-and-internal-outbound.json](part-2-step-2-trunk-to-extension-and-internal-outbound.json)
+Import: [part-2-step-2-trunk-to-extension-and-internal-outbound.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-2-step-2-trunk-to-extension-and-internal-outbound.json)
 
 ## Goal
 
@@ -42,4 +42,4 @@ Combine both SIP routing directions in one workflow:
 
 ## What The Next Part Adds
 
-[Part 3](part-3-combined-scenario) merges this SIP routing line with the queue and AI line from Part 1.
+[Part 3](Demo-Part-3-Combined-Scenario) merges this SIP routing line with the queue and AI line from Part 1.

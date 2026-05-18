@@ -1,6 +1,6 @@
 # Part 1 / Step 2. Trunk to Queue With AI Offline
 
-Import: [part-1-step-2-trunk-to-queue-with-ai-offline.json](part-1-step-2-trunk-to-queue-with-ai-offline.json)
+Import: [part-1-step-2-trunk-to-queue-with-ai-offline.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-1-step-2-trunk-to-queue-with-ai-offline.json)
 
 ## Goal
 

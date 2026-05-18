@@ -1,6 +1,6 @@
 # 99. Full Demo
 
-Import: [99-full-demo.json](99-full-demo.json)
+Import: [99-full-demo.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.json)
 
 ## Goal
 
@@ -10,7 +10,7 @@ This file is not another learning step after Part 3. It is the source-of-truth w
 
 ## Relationship to Part 3 / Step 4
 
-[Part 3 / Step 4](part-3-step-4-routing-queue-ai-recording-tools-callback) is the assembled walkthrough endpoint.
+[Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) is the assembled walkthrough endpoint.
 
 `99-full-demo.json` represents the same functional scenario, but with a different purpose:
 
@@ -30,7 +30,7 @@ This file is not another learning step after Part 3. It is the source-of-truth w
 <details>
 <summary>Workflow Diagram</summary>
 
-![99-full-demo.svg](99-full-demo.svg)
+![99-full-demo.svg](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/99-full-demo.svg)
 
 </details>
 

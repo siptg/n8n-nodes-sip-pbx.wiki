@@ -6,8 +6,8 @@ This part stays entirely inside the SIP routing line.
 
 | Step | Import | Completes |
 | --- | --- | --- |
-| `1` | [Part 2 / Step 1](part-2-step-1-internal-outbound) | extension-originated outbound routing |
-| `2` | [Part 2 / Step 2](part-2-step-2-trunk-to-extension-and-internal-outbound) | inbound trunk to extension plus extension-originated outbound in one workflow |
+| `1` | [Part 2 / Step 1](Demo-Part-2-Step-1-Internal-Outbound) | extension-originated outbound routing |
+| `2` | [Part 2 / Step 2](Demo-Part-2-Step-2-Trunk-to-Extension-and-Internal-Outbound) | inbound trunk to extension plus extension-originated outbound in one workflow |
 
 ## Why This Works
 

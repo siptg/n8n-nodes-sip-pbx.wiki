@@ -1,6 +1,6 @@
 # Part 1 / Step 1. Trunk to Queue Basic
 
-Import: [part-1-step-1-trunk-to-queue-basic.json](part-1-step-1-trunk-to-queue-basic.json)
+Import: [part-1-step-1-trunk-to-queue-basic.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-1-step-1-trunk-to-queue-basic.json)
 
 ## Goal
 
@@ -48,4 +48,4 @@ Complete the smallest queue scenario:
 
 ## What The Next Example Adds
 
-[Part 1 / Step 2](part-1-step-2-trunk-to-queue-with-ai-offline) keeps the same queue core and replaces the plain offline announcement with an AI handoff.
+[Part 1 / Step 2](Demo-Part-1-Step-2-Trunk-to-Queue-With-AI-Offline) keeps the same queue core and replaces the plain offline announcement with an AI handoff.

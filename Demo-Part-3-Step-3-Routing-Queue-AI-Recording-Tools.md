@@ -1,6 +1,6 @@
 # Part 3 / Step 3. Routing, Queue, Recording, and AI Tools
 
-Import: [part-3-step-3-routing-queue-ai-recording-tools.json](part-3-step-3-routing-queue-ai-recording-tools.json)
+Import: [part-3-step-3-routing-queue-ai-recording-tools.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-3-routing-queue-ai-recording-tools.json)
 
 ## Goal
 
@@ -42,4 +42,4 @@ Keep the combined recording scenario and upgrade the AI branch into a managed to
 
 ## What The Next Example Adds
 
-[Part 3 / Step 4](part-3-step-4-routing-queue-ai-recording-tools-callback) keeps this full AI/tool layer and adds callback-enabled queue behavior.
+[Part 3 / Step 4](Demo-Part-3-Step-4-Routing-Queue-AI-Recording-Tools-Callback) keeps this full AI/tool layer and adds callback-enabled queue behavior.

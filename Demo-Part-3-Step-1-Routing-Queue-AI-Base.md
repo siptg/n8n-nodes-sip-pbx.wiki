@@ -1,6 +1,6 @@
 # Part 3 / Step 1. Routing, Queue, and AI Base
 
-Import: [part-3-step-1-routing-queue-ai-base.json](part-3-step-1-routing-queue-ai-base.json)
+Import: [part-3-step-1-routing-queue-ai-base.json](https://raw.githubusercontent.com/wiki/siptg/n8n-nodes-sip-pbx/demo/part-3-step-1-routing-queue-ai-base.json)
 
 ## Goal
 
@@ -37,4 +37,4 @@ Assemble the first combined end-to-end workflow:
 
 ## What The Next Example Adds
 
-[Part 3 / Step 2](part-3-step-2-routing-queue-ai-recording) adds recording without introducing tools yet.
+[Part 3 / Step 2](Demo-Part-3-Step-2-Routing-Queue-AI-Recording) adds recording without introducing tools yet.

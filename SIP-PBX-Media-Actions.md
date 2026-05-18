@@ -31,9 +31,7 @@ Most media actions resolve `legId` in this order:
 | `Stop Other Media` | Playback and recording starts | Stop other active media on the same leg before starting this one. |
 | `Ducking Factor` | Playback actions | Attenuates lower-priority concurrent playback. |
 | `Execution Mode` | Playback and recording starts | `Blocking` waits for a terminal media event. `Background` returns immediately. |
-| `Interrupt On DTMF` | `Play Audio`, `Play Tone`, `Record Audio` | Stop or interrupt on inbound DTMF. |
-| `Interrupt On Voice` | `Play Audio`, `Play Tone` | Stop or interrupt on inbound voice activity. |
-| `Interrupt On Silence` | `Record Audio` | Stop or interrupt on silence. |
+| `Interrupt On` | `Play Audio`, `Play Tone`, `Record Audio` | Multi-select interrupt signals. Depending on the action, available values are `DTMF`, `Voice`, or `Silence`. |
 
 ## Operation: `Play Audio`
 
@@ -48,8 +46,7 @@ Most media actions resolve `legId` in this order:
 | `HTTP Auth` | No | `Source Type = HTTP` | `None`, `Predefined`, or `Generic`. |
 | `Credential Type` | Yes | `HTTP Auth = Predefined` | n8n credential used to sign the HTTP request. |
 | `Generic Auth Type` | Yes | `HTTP Auth = Generic` | Generic auth credential used to sign the HTTP request. |
-| `Interrupt On DTMF` | No | Always | Interrupt playback on inbound DTMF. |
-| `Interrupt On Voice` | No | Always | Interrupt playback on inbound voice activity. |
+| `Interrupt On` | No | Always | Multi-select interrupt signals for playback. Available values: `DTMF`, `Voice`. |
 
 ### Options
 
@@ -58,8 +55,8 @@ Most media actions resolve `legId` in this order:
 | `Leg ID` | Always | Explicit target leg. |
 | `HTTP Method` | `Source Type = HTTP` | `GET`, `POST`, or `PUT`. |
 | `HTTP Headers` | `Source Type = HTTP` | Extra HTTP headers. |
-| `Voice Threshold` | `Interrupt On Voice = on` | Voice activity threshold. |
-| `Voice Duration (ms)` | `Interrupt On Voice = on` | Voice activity duration required to trigger interruption. |
+| `Voice Threshold` | `Interrupt On` contains `Voice` | Voice activity threshold. |
+| `Voice Duration (ms)` | `Interrupt On` contains `Voice` | Voice activity duration required to trigger interruption. |
 | `Stop Other Media` | Always | Stop other active media on the same leg first. |
 | `Ducking Factor` | Always | Concurrent playback ducking control. |
 | `Execution Mode` | Always | `Blocking` or `Background`. |
@@ -81,16 +78,15 @@ Most media actions resolve `legId` in this order:
 | `Tone` | Yes | Always | Built-in preset or `Custom`. |
 | `Custom Tone` | Yes | `Tone = Custom` | Tone pattern syntax `<freqs>/<durationMs>,...`. |
 | `Repeat Forever` | No | Always | Infinite tone playback. |
-| `Interrupt On DTMF` | No | Always | Interrupt on inbound DTMF. |
-| `Interrupt On Voice` | No | Always | Interrupt on inbound voice activity. |
+| `Interrupt On` | No | Always | Multi-select interrupt signals for tone playback. Available values: `DTMF`, `Voice`. |
 
 ### Options
 
 | Option | Shown when | Description |
 | --- | --- | --- |
 | `Leg ID` | Always | Explicit target leg. |
-| `Voice Threshold` | `Interrupt On Voice = on` | Voice activity threshold. |
-| `Voice Duration (ms)` | `Interrupt On Voice = on` | Voice activity duration required to trigger interruption. |
+| `Voice Threshold` | `Interrupt On` contains `Voice` | Voice activity threshold. |
+| `Voice Duration (ms)` | `Interrupt On` contains `Voice` | Voice activity duration required to trigger interruption. |
 | `Stop Other Media` | Always | Stop other active media on the same leg first. |
 | `Ducking Factor` | Always | Concurrent playback ducking control. |
 | `Execution Mode` | Always | `Blocking` or `Background`. |
@@ -109,8 +105,7 @@ Most media actions resolve `legId` in this order:
 
 | Parameter | Required | Shown when | Description |
 | --- | --- | --- | --- |
-| `Interrupt On DTMF` | No | Always | Interrupt recording on inbound DTMF. |
-| `Interrupt On Silence` | No | Always | Interrupt recording on silence. |
+| `Interrupt On` | No | Always | Multi-select interrupt signals for recording. Available values: `DTMF`, `Silence`. |
 | `Max Duration (Seconds)` | No | Always | Recording duration cap. |
 | `File Format` | Yes | Always | `WAV`, `MP3`, `Opus`, or `OGG`. |
 | `Output Type` | Yes | Always | `Binary`, `File`, or `HTTP`. |
@@ -128,8 +123,8 @@ Most media actions resolve `legId` in this order:
 | `Leg ID` | Always | Explicit target leg. |
 | `HTTP Method` | `Output Type = HTTP` | `POST` or `PUT`. |
 | `HTTP Headers` | `Output Type = HTTP` | Extra HTTP headers. |
-| `Silence Threshold` | `Interrupt On Silence = on` | Silence detection threshold. |
-| `Silence Duration (ms)` | `Interrupt On Silence = on` | Silence duration required to stop recording. |
+| `Silence Threshold` | `Interrupt On` contains `Silence` | Silence detection threshold. |
+| `Silence Duration (ms)` | `Interrupt On` contains `Silence` | Silence duration required to stop recording. |
 | `Stop Other Media` | Always | Stop other active media on the same leg first. |
 | `Execution Mode` | Always | `Blocking` or `Background`. |
 | `WAV Sample Rate` | `File Format = WAV` | WAV output sample rate. |
@@ -154,13 +149,12 @@ Most media actions resolve `legId` in this order:
 | `Target` | Yes | `Media ID` or `Leg ID`. |
 | `Options -> Media ID` | Yes when `Target = Media ID` | Explicit media operation to stop. |
 | `Options -> Leg ID` | Yes when `Target = Leg ID` | Stop active media on this leg. |
-| `Options -> Reason` | No | User-defined stop reason. |
 
 ### Output
 
 | Branch | Typical fields |
 | --- | --- |
-| `Result` | `mediaId`, optional `legId`, optional `reason` |
+| `Result` | `mediaId`, optional `legId` |
 
 ## Operation: `Wait Media`
 
@@ -179,6 +173,17 @@ Most media actions resolve `legId` in this order:
 | `Timeout` | `mediaId`, optional `legId`, `eventType = "timeout"` |
 | `Completed` | `mediaId`, `legId`, optional `durationMs`, optional `bytesProduced`, optional `filePath` |
 
+### `Wait Media` and queued DTMF
+
+- Media waits and blocking media actions use the same shared built-in `interruptReason` catalog as the other wait actions, but only the media subset relevant to that operation.
+- `Wait Media` is media-scoped, not leg-scoped.
+- If all watched media operations on a leg are non-interrupting for DTMF, `Wait Media` consumes queued and live leg DTMF while it waits.
+- This mirrors the behavior of non-interrupting blocking media, where stray digits should not leak through into a later `call.wait`.
+- If one of the watched media operations is DTMF-interruptible, `Wait Media` does not drain DTMF for that leg.
+- Explicit `Stop Media` finalizes the stopped media with `interruptReason = "media_stopped"`.
+- If the underlying leg is destroyed while the media operation is still active, both `Wait Media` and blocking media actions resolve through `Interrupted` with `interruptReason = "call_ended"`.
+- If a leg is joined into a bridge by `call.bridge`, active media on that leg resolves through `Interrupted` with `interruptReason = "call_bridge_joined"`.
+
 ## Operation: `Send DTMF`
 
 ### Parameters
@@ -196,3 +201,15 @@ Most media actions resolve `legId` in this order:
 | Branch | Fields |
 | --- | --- |
 | `Result` | `legId`, `digits` |
+
+## DTMF Notes
+
+| Topic | Behavior |
+| --- | --- |
+| Inbound methods | The runtime accepts inbound DTMF from `RFC2833`, `SIP INFO`, and optionally `Inband` audio-tone detection when allowed by the active SIP route. |
+| Deduplication | Repeated `RFC2833` retransmits are deduplicated. Short-window transport dedup also suppresses duplicate DTMF arriving from multiple methods such as `RFC2833` plus `SIP INFO`. |
+| Blocking media with `Interrupt On` | Blocking media actions take the `Interrupted` branch when the selected signal arrives. |
+| Blocking media without `Interrupt On = DTMF` | Queued and live DTMF is consumed while the media waits, so stale digits do not leak into later leg waits. |
+| Explicit `Stop Media` | `Wait Media` and blocking media on the stopped operation resolve through `Interrupted` with `interruptReason = "media_stopped"`. |
+| Leg destruction during active media | Active playback, tone, recording, and `Wait Media` complete through `Interrupted` with `interruptReason = "call_ended"` even if no user interrupt signal was selected. |
+| Bridge activation during active media | Active playback, tone, recording, and `Wait Media` on that leg complete through `Interrupted` with `interruptReason = "call_bridge_joined"`. |

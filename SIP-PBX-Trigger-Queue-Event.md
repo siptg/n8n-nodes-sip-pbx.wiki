@@ -67,6 +67,7 @@ This trigger does not place callers into a queue by itself. Queue placement is p
 | Queue ownership | Queue routing and retry decisions are daemon-owned, not workflow-raced. |
 | Operator lookup | Operator resolution is by extension number, not by one explicit extensions trigger ref. |
 | Workflow scope | Matching operator lookup spans visible extensions refs inside the same workflow scope. |
+| `callback` mode | `callback` means the queue entry survived after the caller leg ended with callback already enabled. Turning callback on does not remove the live caller from queue by itself. |
 
 ## Related Action Page
 

@@ -15,7 +15,7 @@ Typical places this happens:
 - after using generic transform nodes that overwrite `json`
 - when branching away from the original trigger item
 
-## The Action Says `dialId is required`
+## The Action Says `dialIds are required`
 
 Cause:
 
@@ -25,7 +25,8 @@ Check:
 
 - `json.dialId`
 - `json.sipPbx.dialId`
-- explicit `Options -> Dial ID`
+- explicit `Options -> Dial IDs` for `Wait Event`
+- explicit `Options -> Dial ID` for `Break`
 
 ## The Action Says `recordRequestId`, `authRequestId`, or `aiToolRequestId` Is Required
 
@@ -52,9 +53,9 @@ Unexpected if:
 
 ## `Wait Media -> Timeout` Has No `mediaId`
 
-This is expected.
+This can be expected.
 
-The `Timeout` branch for `Wait Media` emits an empty payload by design. Do not build timeout logic that assumes `mediaId` or `legId` is present.
+The timeout path is not guaranteed to carry a fully resolved media payload. Build timeout logic around the branch itself and `eventType = "timeout"`, not around `mediaId` or `legId`.
 
 ## Extension Dial Finds No Targets
 
@@ -93,6 +94,7 @@ Recommended pattern:
 
 - save the returned `mediaId`
 - stop it explicitly when the queue dispatch or bridge event happens
+- or let a later `call.wait` stop looping on `call_queue_removed` if queue owns that caller lifecycle
 
 ## `Record Audio` or `Respond to recording` Produces No File
 

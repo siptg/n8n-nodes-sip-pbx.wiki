@@ -88,3 +88,19 @@ If a global recording is already active for the same leg, the runtime finalizes 
 | Branch | Fields |
 | --- | --- |
 | `Result` | `legId` |
+
+## What Global Recording Captures
+
+| Stream | Included |
+| --- | --- |
+| Inbound remote audio | Yes |
+| Outbound PBX playback from media operations | Yes |
+| Bridge audio sent toward the leg | Yes |
+| Final mixed outbound signal after playback and bridge mixing | Yes |
+
+## Split vs Mono
+
+| Mode | Behavior |
+| --- | --- |
+| `Split Channels = on` | Channel 1 contains inbound remote audio. Channel 2 contains outbound PBX audio, including media playback and bridged outbound audio. |
+| `Split Channels = off` | The runtime emits a mono mix of inbound and outbound streams. If only one side is present, it is forwarded without artificial remix. |

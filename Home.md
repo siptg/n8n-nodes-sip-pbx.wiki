@@ -49,7 +49,8 @@ Where behavior matters, this documentation follows the code and the repository t
 13. [SIP PBX Global Recording](SIP-PBX-Recording-Actions)
 14. [AI and WebSocket Legs](AI-and-WebSocket-Legs)
 15. [Scenarios and Recipes](Scenarios-and-Recipes)
-16. [Troubleshooting](Troubleshooting)
+16. [Demo Walkthrough](Demo-Walkthrough)
+17. [Troubleshooting](Troubleshooting)
 
 ## Quick Summary
 

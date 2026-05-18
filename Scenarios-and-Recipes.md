@@ -1,3 +1,11 @@
+## Demo Walkthrough
+
+If you want importable workflows that build up to the canonical demo, start here instead of treating this page as a tutorial:
+
+- [Demo Walkthrough](Demo-Walkthrough)
+- [Demo Setup](demo/00-demo-setup)
+- [99. Full Demo](demo/99-full-demo)
+
 ## 1. Inbound IVR on a Trunk
 
 ### Goal
@@ -103,6 +111,11 @@ Callback support:
 
 1. `Queue -> Set Callback`
 2. `Callback Enabled = true`
+
+Important behavior:
+
+- enabling callback does not remove the caller from the live queue immediately
+- it only changes what queue does later if the caller hangs up before service
 
 ### Important options
 

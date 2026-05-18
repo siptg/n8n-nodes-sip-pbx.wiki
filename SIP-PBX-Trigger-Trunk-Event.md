@@ -27,6 +27,8 @@ Use `SIP PBX Trigger` with `Trigger On = Trunk Event` to:
 
 | Option | Shown when | Description |
 | --- | --- | --- |
+| `Codecs` | Always | Allowed SIP audio codecs for this trunk route. This is an allow-list only, not a priority override. The runtime keeps its built-in codec priority. Applies both to inbound calls on this trigger and to outbound `Dial -> Make Call` in `Mode = Trunk` through the same `Trunk Ref`. |
+| `DTMF Methods` | Always | Allowed inbound and outbound DTMF methods for this trunk route: `RFC2833`, `SIP INFO`, `Inband`. This is a filter only, not a priority override. Applies both to inbound calls on this trigger and to outbound `Dial -> Make Call` in `Mode = Trunk` through the same `Trunk Ref`. |
 | `Registration Expires (Seconds)` | `Use registration = on` | Requested REGISTER expiry for outbound trunk registration refresh. |
 | `REGISTER Headers` | `Use registration = on` | Extra SIP headers added to outbound `REGISTER`. |
 
@@ -34,6 +36,8 @@ Use `SIP PBX Trigger` with `Trigger On = Trunk Event` to:
 
 | Option | Shown when | Description |
 | --- | --- | --- |
+| `Codecs` | Always | Allowed SIP audio codecs for this trunk route. This is an allow-list only, not a priority override. The runtime keeps its built-in codec priority. Applies both to inbound calls on this trigger and to outbound `Dial -> Make Call` in `Mode = Trunk` through the same `Trunk Ref`. |
+| `DTMF Methods` | Always | Allowed inbound and outbound DTMF methods for this trunk route: `RFC2833`, `SIP INFO`, `Inband`. This is a filter only, not a priority override. Applies both to inbound calls on this trigger and to outbound `Dial -> Make Call` in `Mode = Trunk` through the same `Trunk Ref`. |
 | `Auth Timeout (Seconds)` | `Auth Mode = Digest First` or `Raw` | How long the trigger waits for `Respond To Auth` before assuming `not_applicable`. |
 | `Transport` | Always | Current UI exposes `UDP`. |
 | `Local Bind Port` | Always | UDP port for inbound SIP listener. |
@@ -55,6 +59,14 @@ Use `SIP PBX Trigger` with `Trigger On = Trunk Event` to:
 | --- | --- |
 | `Fixed Address` | Matches inbound SIP by fixed remote address. Can optionally perform outbound SIP registration and validate the generated route token on inbound traffic. |
 | `Dynamic Address` | Uses workflow-aware auth handling for inbound `REGISTER` and `INVITE`. The remote endpoint becomes the active address after successful auth/registration. |
+
+## Media Filter Notes
+
+| Topic | Behavior |
+| --- | --- |
+| Codec priority | The `Codecs` option only removes codecs from consideration. It does not reorder them. |
+| DTMF method priority | The `DTMF Methods` option only enables or disables methods. It does not define a user-facing priority order. |
+| Inband DTMF | If `Inband` is allowed, the runtime also runs audio-tone detection in addition to SIP/RTP DTMF paths. |
 
 ## Auth Modes For Dynamic Address
 

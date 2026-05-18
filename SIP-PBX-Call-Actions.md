@@ -107,6 +107,8 @@ Unless an operation explicitly asks for different fields, call actions resolve `
 | `Multi-Digit DTMF Fallback` | No | If enabled, fallback capture continues across multiple digits until timeout or terminator. |
 | `Terminator Digit` | No | Single digit that finalizes multi-digit fallback capture. |
 | `Leg IDs` | No | Explicit wait target list. If empty, the node falls back to the current item leg. |
+| `Options -> Interrupt On` | No | Multi-select allow-list for leg interrupt reasons. If empty, `call.wait` ignores interrupt events, removes them from the leg event queue, and does not show the `Interrupted` branch. |
+| `Options -> Clear Queued DTMF` | No | If enabled, drops queued DTMF events before the wait starts. Use this when the action should react only to newly entered digits. |
 | `Options -> Interdigit Timeout (Seconds)` | No | Timeout between digits during fallback capture. |
 
 ### Output Branches
@@ -115,7 +117,7 @@ Unless an operation explicitly asks for different fields, call actions resolve `
 | --- | --- | --- |
 | `<Rule Label>` | One per rule | Emitted when the received DTMF matches that rule's pattern. |
 | `DTMF Fallback` | `DTMF Fallback = on` | Emitted for unmatched digits. |
-| `Interrupt` | Always | Emitted when some other event interrupts the wait. |
+| `Interrupted` | `Options -> Interrupt On` is not empty | Emitted when a leg-level interrupt event reaches the waited leg and its `reason` is selected in `Interrupt On`. |
 | `Timeout` | Always | Emitted when overall timeout expires. |
 | `Ended` | Always | Emitted when the leg ends. |
 
@@ -125,6 +127,24 @@ Unless an operation explicitly asks for different fields, call actions resolve `
 | --- | --- |
 | `<Rule Label>` | `legId`, `eventType = "dtmf"`, `digits` or matched digit payload, `label` |
 | `DTMF Fallback` | `legId`, `eventType = "dtmf"`, `digits` |
-| `Interrupt` | `legId`, `eventType`, interrupt-specific fields such as `digit`, `mediaId`, or bridge-related context |
+| `Interrupted` | `legId`, `eventType = "interrupt"`, `reason` |
 | `Timeout` | `legId`, `eventType = "timeout"` |
 | `Ended` | `legId`, `eventType = "ended"`, optional `reason` |
+
+### `Interrupted` reasons
+
+Current runtime reasons for `call.wait -> Interrupted` are:
+
+These values come from the shared built-in `interruptReason` catalog. `call.wait` uses only the bridge and queue subset of that global list.
+
+If `Interrupt On` is empty, these events are consumed and ignored by `call.wait`. They do not terminate the wait and they do not remain queued for a later `call.wait`.
+
+| `reason` | When it happens |
+| --- | --- |
+| `call_bridge_joined` | The leg was joined into a bridge by `call.bridge`. |
+| `call_bridge_removed_peer_ended` | The leg survived an active bridge, but the other side of that bridge ended later. |
+| `call_bridge_removed_unbridge` | The leg was detached from a bridge by explicit `call.unbridge`. |
+| `call_bridge_removed_rollback` | Bridge activation had to be rolled back after a transport failure. |
+| `call_bridge_removed_rebridge` | The leg was detached from its previous bridge because a new `call.bridge` re-used that leg. |
+| `call_queue_placed` | The leg was placed into a queue by `queue.putLeg` or by queue rejoin. |
+| `call_queue_removed` | The leg left a live queue because it was removed, taken by dispatch, or finalized offline. Enabling callback does not emit this signal by itself, and when the leg itself ends that path stays `Ended`. |

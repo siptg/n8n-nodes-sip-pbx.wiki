@@ -29,6 +29,8 @@ Use `SIP PBX Trigger` with `Trigger On = Extension Event` to:
 
 | Option | Shown when | Description |
 | --- | --- | --- |
+| `Codecs` | Always | Allowed SIP audio codecs for this extensions route. This is an allow-list only, not a priority override. The runtime keeps its built-in codec priority. Applies both to inbound extension-side traffic on this trigger and to outbound `Dial -> Make Call` in `Mode = Extension` when the dial resolves through this extensions route. |
+| `DTMF Methods` | Always | Allowed inbound and outbound DTMF methods for this extensions route: `RFC2833`, `SIP INFO`, `Inband`. This is a filter only, not a priority override. Applies both to inbound extension-side traffic on this trigger and to outbound `Dial -> Make Call` in `Mode = Extension` when the dial resolves through this extensions route. |
 | `Auth Timeout (Seconds)` | `Auth Mode = Digest First` or `Raw` | How long the trigger waits for `Respond To Auth` before assuming `not_applicable`. |
 | `Respond to recording timeout (Seconds)` | `Global Call Recording = on` | How long the trigger waits for `Respond to recording`. |
 | `Transport` | Always | Current UI exposes `UDP`. |
@@ -47,6 +49,14 @@ Use `SIP PBX Trigger` with `Trigger On = Extension Event` to:
 | `Static` | No | Runtime authenticates directly against the configured static credentials. |
 | `Digest First` | Yes | Runtime models digest auth but asks the workflow for the decision. |
 | `Raw` | Yes | Workflow receives the auth request with minimal runtime assumptions and decides what to do. |
+
+## Media Filter Notes
+
+| Topic | Behavior |
+| --- | --- |
+| Codec priority | The `Codecs` option only removes codecs from consideration. It does not reorder them. |
+| DTMF method priority | The `DTMF Methods` option only enables or disables methods. It does not define a user-facing priority order. |
+| Inband DTMF | If `Inband` is allowed, the runtime also runs audio-tone detection in addition to SIP/RTP DTMF paths. |
 
 ## Output Branches
 
